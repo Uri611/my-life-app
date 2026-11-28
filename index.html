@@ -205,8 +205,9 @@ let cloud={url:'',anon:'',email:'',access:'',refresh:'',expires:0};try{cloud={..
 let syncTimer=null,syncBusy=false;
 function cloudSave(){localStorage.setItem(CLOUD_KEY,JSON.stringify(cloud));status();}
 function status(msg){document.getElementById('syncstatus').textContent=msg||(authenticated&&ready?'Núvol connectat · sessió iniciada':'🔒 Accés protegit');}
-function showGate(message=''){document.body.classList.add('locked');document.getElementById('nav').innerHTML='';document.getElementById('syncstatus').textContent='🔒 Accés protegit';el().innerHTML=`<div class="card"><div class="authlogo">🔒</div><h2 style="text-align:center">Benvingut a MY LIFE</h2><p class="authhint">Inicia sessió per accedir a les teves dades.</p><form id="gateform"><div class="grid">${field('Correu electrònic','gateemail','email',cloud.email,'autocomplete="username" required')}${field('Contrasenya','gatepassword','password','','autocomplete="current-password" required')}</div><div class="actions"><button class="primary" type="submit">Entrar</button><button id="gatesignup" type="button">Crear compte</button></div></form><p id="gatemsg" class="sub">${esc(message)}</p></div>${!cloud.url||!cloud.anon?`<div class="card"><h3>Configurar Supabase</h3><p>Introdueix la configuració pública del teu projecte per connectar-te.</p>${field('URL del projecte','gateurl','url',cloud.url)}${field('Clau pública anon / publishable','gateanon','text',cloud.anon)}<div class="actions"><button id="gateconfig">Guardar configuració</button></div></div>`:''}`;
+function showGate(message=''){document.body.classList.add('locked');document.getElementById('nav').innerHTML='';document.getElementById('syncstatus').textContent='🔒 Accés protegit';el().innerHTML=`<div class="card"><div class="authlogo">🔒</div><h2 style="text-align:center">Benvingut a MY LIFE</h2><p class="authhint">Inicia sessió per accedir a les teves dades.</p><form id="gateform"><div class="grid">${field('Correu electrònic','gateemail','email',cloud.email,'autocomplete="username" required')}${field('Contrasenya','gatepassword','password','','autocomplete="current-password" required')}</div><div class="actions"><button class="primary" type="submit">Entrar</button><button id="gatesignup" type="button">Crear compte</button><button id="gatereset" type="button">He oblidat la contrasenya</button></div></form><p id="gatemsg" class="sub">${esc(message)}</p></div>${!cloud.url||!cloud.anon?`<div class="card"><h3>Configurar Supabase</h3><p>Introdueix la configuració pública del teu projecte per connectar-te.</p>${field('URL del projecte','gateurl','url',cloud.url)}${field('Clau pública anon / publishable','gateanon','text',cloud.anon)}<div class="actions"><button id="gateconfig">Guardar configuració</button></div></div>`:''}`;
  document.getElementById('gateform').onsubmit=async e=>{e.preventDefault();let m=document.getElementById('gatemsg');m.textContent='Comprovant sessió...';try{await login(val('gateemail'),val('gatepassword'));await openAccount();}catch(err){m=document.getElementById('gatemsg');if(m)m.textContent='Error: '+err.message;}};
+ document.getElementById('gatereset').onclick=async()=>{let m=document.getElementById('gatemsg');try{let email=val('gateemail').trim();if(!email)throw Error('Introdueix el teu correu electrònic.');await request('/auth/v1/recover?redirect_to='+encodeURIComponent('https://uri611.github.io/my-life-app/'),{method:'POST',body:JSON.stringify({email})});m.textContent='Si el compte existeix, rebràs un correu per restablir la contrasenya. Revisa també el correu brossa.';}catch(err){m.textContent='Error: '+err.message;}};
  document.getElementById('gatesignup').onclick=async()=>{let m=document.getElementById('gatemsg');try{if(!val('gateemail')||!val('gatepassword'))throw Error('Introdueix el correu i una contrasenya.');await request('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:val('gateemail'),password:val('gatepassword')})});m.textContent='Revisa el correu de confirmació i després prem Entrar.';}catch(err){m.textContent='Error: '+err.message;}};
  document.getElementById('gateconfig')?.addEventListener('click',()=>{cloud.url=val('gateurl').trim();cloud.anon=val('gateanon').trim();cloudSave();showGate('Configuració guardada. Ja pots iniciar sessió.');});
 }
@@ -272,7 +273,7 @@ function v7Privacy(){el().innerHTML='<div class="card"><h2>🔒 MY LIFE V7 · En
 
 
 /* PWA: show the deployed build to help diagnose cached home-screen icons. */
-const MYLIFE_BUILD='2026-11-10-v7-finance-nav-6';
+const MYLIFE_BUILD='2026-11-28-password-recovery';
 async function mylifeCheckUpdate(){
   if(document.visibilityState!=='visible'||activeWorkout||!authenticated||!ready)return;
   try{
@@ -300,6 +301,17 @@ investments=function(...args){const result=v7OriginalInvestments(...args);v7Fina
 v7Wealth=function(...args){const result=v7OriginalWealth(...args);v7FinanceLinks();return result;};
 
 // Producció: conserva la sessió i el payload originals de Supabase.
-showGate('Comprovant la sessió desada...');
-if(cloud.refresh&&cloud.url&&cloud.anon)openAccount();else showGate();
+async function startWithRecovery(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ if(params.get('type')==='recovery'&&params.get('access_token')){
+  const token=params.get('access_token');
+  history.replaceState(null,'',location.pathname+location.search);
+  document.body.classList.add('locked');document.getElementById('nav').innerHTML='';
+  el().innerHTML='<div class="card"><h2>Restablir contrasenya</h2><form id="resetform"><label>Nova contrasenya<input id="newpassword" type="password" minlength="8" autocomplete="new-password" required></label><label>Repeteix la contrasenya<input id="confirmpassword" type="password" minlength="8" autocomplete="new-password" required></label><div class="actions"><button class="primary" type="submit">Guardar contrasenya</button></div></form><p id="resetmsg" class="sub"></p></div>';
+  document.getElementById('resetform').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('resetmsg');try{const password=val('newpassword');if(password!==val('confirmpassword'))throw Error('Les contrasenyes no coincideixen.');const user=await request('/auth/v1/user',{method:'PUT',headers:{Authorization:'Bearer '+token},body:JSON.stringify({password})});cloud.email=user.email||cloud.email;cloud.access='';cloud.refresh='';cloud.expires=0;cloudSave();showGate('Contrasenya actualitzada. Ja pots entrar amb la nova.');}catch(err){m.textContent='Error: '+err.message;}};
+  return;
+ }
+ showGate('Comprovant la sessió desada...');if(cloud.refresh&&cloud.url&&cloud.anon)openAccount();else showGate();
+}
+startWithRecovery();
 </script></body></html>
