@@ -121,6 +121,43 @@ body.v7-home #v7body-goals>button{margin-top:12px;}
 .trade-history-empty{margin:14px 0 0}
 @media(min-width:650px){.trade-history-search{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.trade-history-name>strong,.trade-history-total{font-size:16px}.trade-history-meta,.trade-history-tag{font-size:12px}.trade-history-value{max-width:200px}.trade-history-profit{font-size:12px}.trade-history-profit strong{font-size:14px}}
 @media(max-width:350px){.trade-history-card{padding:12px}.trade-history-name>strong{font-size:13px}.trade-history-entry summary{gap:6px;grid-template-columns:minmax(0,1fr) minmax(78px,auto) 9px}.trade-history-total{font-size:14px}.trade-history-value{max-width:100px}}
+
+/* Cartera: capital i distribució, amb detall de productes plegable. */
+.portfolio-card h2{margin-bottom:20px}
+.portfolio-overview{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:18px}
+.portfolio-label{font-size:13px;font-weight:600;color:var(--muted)}
+.portfolio-total{font-size:32px;line-height:1.15;letter-spacing:-.7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.portfolio-count{font-size:13px;color:var(--muted);margin-top:3px}
+.portfolio-allocation{display:flex;width:100%;height:13px;border-radius:8px;overflow:hidden;background:var(--panel2);margin:0 0 16px}
+.portfolio-allocation span{display:block;flex-shrink:0;height:100%}
+.portfolio-allocation span+span{box-shadow:inset 1px 0 var(--panel)}
+.portfolio-group{margin:0;border-bottom:1px solid var(--line);min-width:0}
+.portfolio-group:last-child{border-bottom:0}
+.portfolio-group summary{display:grid;grid-template-columns:10px minmax(0,1fr) minmax(70px,auto) 12px;gap:10px;align-items:center;min-height:66px;padding:13px 0;list-style:none;cursor:pointer}
+.portfolio-group summary::-webkit-details-marker{display:none}
+.portfolio-group summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.portfolio-dot{width:9px;height:9px;border-radius:50%;display:block}
+.portfolio-group-name,.portfolio-group-value{display:flex;flex-direction:column;gap:5px;min-width:0}
+.portfolio-group-name strong{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.portfolio-group-value{text-align:right;font-variant-numeric:tabular-nums;max-width:145px}
+.portfolio-group-value strong{font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.portfolio-group small{font-size:12px;color:var(--muted);line-height:1.35}
+.portfolio-chevron{color:var(--muted);text-align:right;font-size:23px;line-height:1;transition:transform .15s}
+.portfolio-group[open] .portfolio-chevron{transform:rotate(90deg)}
+.portfolio-positions{border:1px solid var(--line);border-radius:11px;padding:0 11px;background:#101a2b;margin:0 0 12px 0}
+.portfolio-position{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:13px 0;align-items:start}
+.portfolio-position+.portfolio-position{border-top:1px solid var(--line)}
+.portfolio-product{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.portfolio-product>strong{font-size:13px;overflow-wrap:anywhere;line-height:1.3}
+.portfolio-kind{display:inline-block;background:#203b50;color:#a9e2ff;font-size:11px;font-weight:600;border-radius:5px;padding:3px 6px}
+.portfolio-position-amount{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;max-width:115px;overflow-wrap:anywhere}
+.portfolio-note{padding-top:13px;margin:12px 0 14px;border-top:1px solid var(--line);font-size:12px}
+.portfolio-interest{border-radius:10px;background:var(--panel2);display:flex;align-items:center;justify-content:space-between;padding:12px;gap:8px;font-size:13px}
+.portfolio-interest span{color:var(--muted);min-width:0}
+.portfolio-interest strong{font-size:15px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.portfolio-empty{margin:12px 0}
+@media(min-width:650px){.portfolio-total{font-size:36px}.portfolio-group-name strong,.portfolio-group-value strong{font-size:17px}.portfolio-group-value{max-width:210px}.portfolio-positions{padding:0 15px}.portfolio-product>strong,.portfolio-position-amount{font-size:15px}}
+@media(max-width:350px){.portfolio-total{font-size:28px}.portfolio-group summary{gap:7px;grid-template-columns:9px minmax(0,1fr) minmax(64px,auto) 9px}.portfolio-group-value{max-width:112px}.portfolio-group-value strong{font-size:14px}.portfolio-position-amount{max-width:90px;font-size:13px}}
 </style></head><body class="locked"><header><h1>MY LIFE <span class="pill">V7</span></h1><div class="sub" id="syncstatus">Dades desades en aquest dispositiu</div><button type="button" id="privacyShortcut" class="privacy-shortcut">🔒 Privacitat</button></header><nav id="nav"></nav><main id="app"></main><script>
 'use strict';
 const KEY='mylife_v3',CLOUD_KEY='mylife_v3_cloud'; // Mateixa clau: conserva les dades V3
@@ -220,7 +257,7 @@ function finances(){let a=db.money,edit=a.find(x=>x.id===editing),month=financeM
  const shiftMonth=d=>{financeMonth=shiftLocalMonth(financeMonth,d);finances();};document.getElementById('financeMonth')?.addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)){financeMonth=e.target.value;finances();}});document.getElementById('financePrev')?.addEventListener('click',()=>shiftMonth(-1));document.getElementById('financeNext')?.addEventListener('click',()=>shiftMonth(1));
  submit(()=>{let x={id:edit?.id||id(),date:val('date'),type:val('type'),amount:n(val('amount')),category:val('category'),method:val('method'),concept:val('concept')};if(x.amount<=0){alert('L’import ha de ser positiu.');return;}if(edit)Object.assign(edit,x);else a.push(x);editing=null;save();finances();});document.getElementById('cancel')?.addEventListener('click',()=>{editing=null;finances();});document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editing=b.dataset.edit;financeView='registre';finances();});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Eliminar moviment?')){db.money=a.filter(x=>x.id!==b.dataset.del);save();finances();}});}
 
-function applySubpage(kind){let view=kind==='Finances'?financeView:investmentView,opts=kind==='Finances'?[['registre','➕','Registrar moviment','Ingressos i despeses'],['estalvi','🐷','Estalvi','Objectius i seguiment'],['resum','📊','Estadístiques','Resum del mes'],['historial','📋','Historial','Consultar i editar']]:[['cartera','💼','Cartera','Posicions i saldo'],['operacions','➕','Registrar operació','Compres i vendes'],['historial','📋','Historial','Editar operacions'],['informe','📈','Informe mensual','Vendes i rendibilitat'],['rendibilitat','🏆','Rendibilitat per actiu','Beneficis i pèrdues per empresa'],['interessos','💶','Interessos','Saldo remunerat'],['moviments','🏦','Aportacions','Ingressos i retirades']];if(view==='menu'){el().innerHTML=menu(kind,opts);bindMenu('',v=>{if(kind==='Finances')financeView=v;else{investmentView=v;if(v==='rendibilitat')tradeDetail=null;if(v==='historial'){historyQuery='';historyMovement='Totes';historyAssetType='Tots';historyEditId=null;}}render();});return;}let cards=[...el().querySelectorAll(':scope > .card')];let selected=kind==='Finances'?{registre:[0],estalvi:[1],resum:[2],historial:[3]}[view]:{cartera:[0,1,6],operacions:[5],historial:[7],informe:[4],interessos:[2],moviments:[3]}[view];if(!selected){if(kind==='Finances')financeView='menu';else investmentView='menu';render();return;}cards.forEach((c,i)=>c.classList.toggle('hide',!selected.includes(i)));el().insertAdjacentHTML('afterbegin',back(kind));el().querySelector('[data-back]').onclick=()=>{if(kind==='Finances')financeView='menu';else{investmentView='menu';editing=null;historyEditId=null;}render();};}
+function applySubpage(kind){let view=kind==='Finances'?financeView:investmentView,opts=kind==='Finances'?[['registre','➕','Registrar moviment','Ingressos i despeses'],['estalvi','🐷','Estalvi','Objectius i seguiment'],['resum','📊','Estadístiques','Resum del mes'],['historial','📋','Historial','Consultar i editar']]:[['cartera','💼','Cartera','Posicions i saldo'],['operacions','➕','Registrar operació','Compres i vendes'],['historial','📋','Historial','Editar operacions'],['informe','📈','Informe mensual','Vendes i rendibilitat'],['rendibilitat','🏆','Rendibilitat per actiu','Beneficis i pèrdues per empresa'],['interessos','💶','Interessos','Saldo remunerat'],['moviments','🏦','Aportacions','Ingressos i retirades']];if(view==='menu'){el().innerHTML=menu(kind,opts);bindMenu('',v=>{if(kind==='Finances')financeView=v;else{investmentView=v;if(v==='rendibilitat')tradeDetail=null;if(v==='historial'){historyQuery='';historyMovement='Totes';historyAssetType='Tots';historyEditId=null;}}render();});return;}let cards=[...el().querySelectorAll(':scope > .card')];let selected=kind==='Finances'?{registre:[0],estalvi:[1],resum:[2],historial:[3]}[view]:{cartera:[0,6],operacions:[5],historial:[7],informe:[4],interessos:[2],moviments:[3]}[view];if(!selected){if(kind==='Finances')financeView='menu';else investmentView='menu';render();return;}cards.forEach((c,i)=>c.classList.toggle('hide',!selected.includes(i)));el().insertAdjacentHTML('afterbegin',back(kind));el().querySelector('[data-back]').onclick=()=>{if(kind==='Finances')financeView='menu';else{investmentView='menu';editing=null;historyEditId=null;}render();};}
 /* Identitat del producte i agrupació analítica són independents.
    Les compres/vendes antigues continuen casant pel seu nom original. */
 const tradeClasses=['Acció','Long','Short','Crypto','ETF'];
@@ -387,14 +424,49 @@ function renderTradeHistory(){
  refresh();
 }
 
-function investments(){if(investmentView==='historial'){renderTradeHistory();return;}if(investmentView==='rendibilitat'||investmentView==='agrupacions'){renderTradePerformance();return;}queueMicrotask(()=>{if(page==='Inversions'&&authenticated&&ready)v7FinanceLinks();});let a=db.trade,hs=holdings(),products=tradeProducts(a),edit=a.find(x=>x.id===editing),cash=investmentCash(),acct=tradeAccounting(),year=new Date().getFullYear(),months=Array.from({length:12},(_,i)=>{let k=year+'-'+String(i+1).padStart(2,'0');return {month:k,profit:acct.results.filter(r=>r.date.startsWith(k)).reduce((s,r)=>s+r.profit,0)};}),total=acct.results.reduce((s,x)=>s+x.profit,0),monthProfit=months[new Date().getMonth()].profit,interestTotal=db.interest.reduce((s,x)=>s+n(x.amount),0),invested=hs.reduce((s,h)=>s+h.cost,0),interestEdit=db.interest.find(x=>x.id===interestEditing);
+/* Vista de cartera agrupada. Cada producte manté la seva identitat i el seu cost FIFO. */
+const portfolioPalette=['#468de0','#35b69a','#a68aeb','#e9b65c','#ec8294','#45b8d3','#a7c96d','#db9bd1'];
+const portfolioColor=i=>portfolioPalette[i]||'hsl('+Math.round((i*137.508)%360)+' 65% 62%)';
+function portfolioGroups(positions=holdings()){
+ const map=new Map();
+ for(const h of positions){
+  const info=tradeProductInfo(h),key=info.groupKey;
+  if(!map.has(key))map.set(key,{key,name:info.group||info.name,cost:0,positions:[]});
+  const g=map.get(key);
+  g.cost+=n(h.cost);
+  g.positions.push({name:info.name,type:info.type,qty:h.qty,cost:h.cost,key:h.key});
+ }
+ const groups=[...map.values()].sort((a,b)=>b.cost-a.cost||a.name.localeCompare(b.name,'ca'));
+ const total=groups.reduce((sum,g)=>sum+g.cost,0);
+ groups.forEach((g,i)=>{
+  g.weight=total>0?g.cost/total*100:0;
+  g.color=portfolioColor(i);
+  g.positions.sort((a,b)=>b.cost-a.cost||a.name.localeCompare(b.name,'ca'));
+ });
+ return {groups,total,count:positions.length};
+}
+function portfolioAverage(cost,qty){
+ const average=n(qty)>0?n(cost)/n(qty):0;
+ return average!==0&&Math.abs(average)<0.0001
+  ?average.toLocaleString('ca-ES',{maximumSignificantDigits:4})
+  :average.toLocaleString('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:4});
+}
+function portfolioMarkup(positions,interestTotal){
+ const {groups,total,count}=portfolioGroups(positions);
+ const countLabel=groups.length+' '+(groups.length===1?'actiu':'actius')+' · '+count+' '+(count===1?'posició oberta':'posicions obertes');
+ const bar=total>0?'<div class="portfolio-allocation" role="img" aria-label="Distribució del capital invertit">'+groups.filter(g=>g.weight>0).map(g=>'<span style="width:'+g.weight+'%;background:'+g.color+'" title="'+esc(g.name+' · '+fmt(g.weight,1)+'%')+'"></span>').join('')+'</div>':'';
+ const rows=groups.map(g=>'<details class="portfolio-group"><summary><span class="portfolio-dot" style="background:'+g.color+'" aria-hidden="true"></span><span class="portfolio-group-name"><strong>'+esc(g.name)+'</strong><small>'+g.positions.length+' '+(g.positions.length===1?'posició':'posicions')+'</small></span><span class="portfolio-group-value"><strong>'+money(g.cost)+'</strong><small>'+(total>0?fmt(g.weight,1)+'%':'—')+'</small></span><span class="portfolio-chevron" aria-hidden="true">›</span></summary><div class="portfolio-positions">'+g.positions.map(p=>'<div class="portfolio-position"><div class="portfolio-product"><strong>'+esc(p.name)+'</strong><span class="portfolio-kind">'+esc(p.type)+'</span><small>'+units(p.qty)+' '+(p.qty===1?'unitat':'unitats')+' · Cost mitjà '+portfolioAverage(p.cost,p.qty)+' €</small></div><strong class="portfolio-position-amount">'+money(p.cost)+'</strong></div>').join('')+'</div></details>').join('');
+ return '<div class="card portfolio-card"><h2>Cartera actual</h2><div class="portfolio-overview"><span class="portfolio-label">Capital invertit</span><strong class="portfolio-total">'+money(total)+'</strong><span class="portfolio-count">'+esc(countLabel)+'</span></div>'+bar+(groups.length?'<div class="portfolio-list">'+rows+'</div>':'<p class="portfolio-empty sub">No tens posicions obertes.</p>')+'<p class="portfolio-note sub">Els imports i percentatges corresponen al cost de compra de les posicions obertes, amb comissions. No són cotitzacions de mercat.</p><div class="portfolio-interest"><span>Interessos nets acumulats</span><strong class="'+tradeColor(interestTotal)+'">'+tradeSigned(interestTotal)+'</strong></div></div>';
+}
+
+function investments(){if(investmentView==='historial'){renderTradeHistory();return;}if(investmentView==='rendibilitat'||investmentView==='agrupacions'){renderTradePerformance();return;}queueMicrotask(()=>{if(page==='Inversions'&&authenticated&&ready)v7FinanceLinks();});let a=db.trade,hs=holdings(),products=tradeProducts(a),edit=a.find(x=>x.id===editing),cash=investmentCash(),acct=tradeAccounting(),year=new Date().getFullYear(),months=Array.from({length:12},(_,i)=>{let k=year+'-'+String(i+1).padStart(2,'0');return {month:k,profit:acct.results.filter(r=>r.date.startsWith(k)).reduce((s,r)=>s+r.profit,0)};}),total=acct.results.reduce((s,x)=>s+x.profit,0),monthProfit=months[new Date().getMonth()].profit,interestTotal=db.interest.reduce((s,x)=>s+n(x.amount),0),interestEdit=db.interest.find(x=>x.id===interestEditing);
  el().innerHTML=`<div class="card"><h2>Saldo per invertir</h2><div class="stats"><div class="stat"><small>Disponible</small><strong class="${cash<0?'error':'success'}">${money(cash)}</strong></div><div class="stat"><small>Aportacions netes</small><strong>${money(db.cashflows.reduce((s,x)=>s+(x.type==='Ingrés'?1:-1)*n(x.amount),0))}</strong></div><div class="stat"><small>Resultat de vendes aquest mes</small><strong class="${monthProfit>=0?'success':'error'}">${monthProfit>=0?'+':''}${money(monthProfit)}</strong></div><div class="stat"><small>Resultat de vendes acumulat</small><strong class="${total>=0?'success':'error'}">${total>=0?'+':''}${money(total)}</strong></div></div><p class="sub">Saldo calculat: aportacions − retirades − compres + vendes − comissions. No és una connexió directa amb el broker. El resultat de les vendes utilitza FIFO (primeres accions comprades, primeres venudes) i inclou comissions.</p>${cash<0?'<div class="notice">Saldo negatiu: pot ser que tinguis compres antigues però encara no hagis registrat les aportacions. Afegeix-les per quadrar el saldo.</div>':''}</div>
- <div class="card"><h2>Resum de la cartera</h2><div class="stats"><div class="stat"><small>Diners invertits (cost amb comissions)</small><strong>${money(invested)}</strong></div><div class="stat"><small>Interessos nets acumulats</small><strong class="success">+${money(interestTotal)}</strong></div></div><p class="sub">Els diners invertits reflecteixen el cost de les posicions que encara tens obertes, incloses les comissions de compra.</p></div>
+ <div class="card hide" aria-hidden="true"></div>
   <div class="card"><h2>Saldo remunerat · Trade Republic</h2><p class="sub">Registra manualment els interessos nets que realment has cobrat. S'afegeixen al saldo disponible, però no són una compra ni una venda.</p><form id="interestform"><div class="grid">${field('Mes dels interessos','interestmonth','month',interestEdit?.month||today().slice(0,7),'required')}${field('Interessos nets cobrats (€)','interestamount','number',interestEdit?.amount??'','min="0.01" step="any" required')}</div><div class="actions"><button class="primary" type="submit">${interestEdit?'Desar canvis':'Guardar interessos'}</button>${interestEdit?'<button type="button" id="interestcancel">Cancel·lar</button>':''}</div></form><h3 style="margin-top:20px">Historial d'interessos</h3>${db.interest.slice().sort((x,y)=>y.month.localeCompare(x.month)).map(x=>`<div class="item"><div><strong class="success">+${money(x.amount)}</strong><small>${esc(x.month)} · Interessos nets</small></div><div class="actions"><button data-interestedit="${x.id}">Editar</button><button class="danger" data-interestdel="${x.id}">×</button></div></div>`).join('')||'<p>Encara no hi ha interessos registrats. Exemple no guardat: octubre 2026 · 3,20 €.</p>'}</div>
   <div class="card"><h2>Ingressar o retirar diners</h2><form id="cashform"><div class="grid">${field('Data','cashdate','date',today(),'required')}${select('Moviment','cashtype',['Ingrés','Retirada'],'Ingrés')}${field('Import (€)','cashamount','number','','min="0.01" step="0.01" required')}${field('Concepte','cashconcept','text','','placeholder="Ex.: aportació mensual"')}</div><div class="actions"><button class="primary" type="submit">Guardar moviment</button></div></form><h3 style="margin-top:20px">Historial d'aportacions i retirades</h3>${db.cashflows.slice().sort((x,y)=>(y.date||'').localeCompare(x.date||'')).map(x=>`<div class="item"><div><strong>${x.type==='Ingrés'?'+':'−'}${money(x.amount)} · ${esc(x.type)}</strong><small>${esc(x.date)} · ${esc(x.concept||'')}</small></div><button class="danger" data-cashdel="${x.id}">Eliminar</button></div>`).join('')||'<p>Encara no hi ha aportacions registrades.</p>'}</div>
  <div class="card"><h2>Balanç mensual de vendes · ${reportMonth}</h2><p class="sub">Rendibilitat de vendes = benefici net / cost de les accions venudes. No representa la rendibilitat de tota la cartera. FIFO: les vendes del mateix dia segueixen l’ordre de registre, no l’identificador aleatori. El resultat del broker pot utilitzar un criteri diferent.</p><div class="field"><label for="reportMonth">Mes de l'informe</label><input id="reportMonth" type="month" value="${reportMonth}"></div><div class="stats"><div class="stat"><small>Benefici net del mes</small><strong>${money(acct.results.filter(r=>r.date.startsWith(reportMonth)).reduce((s,r)=>s+r.profit,0))}</strong></div><div class="stat"><small>Rendibilitat sobre cost venut</small><strong>${(()=>{let a=acct.results.filter(r=>r.date.startsWith(reportMonth)),c=a.reduce((s,r)=>s+r.costSold,0);return c?fmt(a.reduce((s,r)=>s+r.profit,0)/c*100,2)+'%':'—';})()}</strong></div></div>${months.map((m,i)=>`<div class="monthrow"><span>${['Gen','Feb','Mar','Abr','Mai','Jun','Jul','Ago','Set','Oct','Nov','Des'][i]}</span><div class="monthbar" style="margin:0"><span style="width:${Math.min(100,Math.abs(m.profit)/Math.max(1,...months.map(x=>Math.abs(x.profit)))*100)}%;background:${m.profit<0?'var(--red)':'var(--green)'}"></span></div><small class="${m.profit<0?'error':'success'}">${m.profit>0?'+':''}${money(m.profit)}</small></div>`).join('')}<p class="sub">Només beneficis o pèrdues realitzats en vendes, no les variacions de valor de les posicions obertes. Les aportacions no són beneficis.</p><div class="v7-report-operations"><h3>Operacions del mes</h3>${acct.results.filter(r=>r.date.startsWith(reportMonth)).map(r=>`<div class="item"><div><strong>${esc(r.asset)} · ${units(r.qty)} u.</strong><small>${esc(r.date)} · Cost ${money(r.costSold)} · Cobrat ${money(r.proceeds)}</small><small class="${r.profit>=0?'success':'error'}">${r.profit>=0?'+':''}${money(r.profit)} (${r.costSold?fmt(r.profit/r.costSold*100,2)+'%':'—'})</small></div></div>`).join('')||'<p>No hi ha vendes aquest mes.</p>'}</div></div>
  <div class="card"><h2>${edit?'Editar':'Nova'} operació</h2><form id="entry"><div class="grid">${field('Data','date','date',edit?.date||today(),'required')}${select('Moviment','tradeType',['Compra','Venda'],edit?(isTradeSale(edit)?'Venda':'Compra'):'Compra')}${select('Tipus d’actiu','assetType',tradeClasses,edit?tradeProductInfo(edit).type:'Acció')}<div class="field" id="assetfield"></div>${field('Unitats','qty','number',edit?.qty||'','min="0.00000001" step="any" required')}${field('Preu per unitat (€)','price','number',edit?.price||'','min="0" step="any" required')}${field('Comissions (€)','fees','number',edit?.fees||0,'min="0" step="any"')}<div class="field wide"><label>Notes</label><textarea id="notes">${esc(edit?.notes||'')}</textarea></div></div><div class="actions"><button class="primary" type="submit">${edit?'Desar canvis':'Guardar operació'}</button>${edit?'<button id="cancel" type="button">Cancel·lar</button>':''}</div></form><p class="sub">En vendre, tria un actiu que tinguis en cartera. No es poden vendre més unitats de les disponibles en la data de l'operació.</p></div>
- <div class="card"><h2>Cartera actual</h2>${hs.map(h=>`<div class="item"><div><strong>${esc(h.name)}</strong><small>${esc(tradeProductInfo(h).type)} · ${units(h.qty)} unitats · cost mitjà ${precise(h.cost/h.qty)} €</small><small><strong>Invertit: ${money(h.cost)}</strong></small></div></div>`).join('')||'<p>No tens posicions obertes.</p>'}</div>
+ ${portfolioMarkup(hs,interestTotal)}
  <div class="card hide" aria-hidden="true"></div>`;
  applySubpage('Inversions');
  if(investmentView==='menu')return;
@@ -508,7 +580,7 @@ function v7Privacy(){el().innerHTML='<div class="card"><h2>🔒 MY LIFE V7 · En
 
 
 /* PWA: show the deployed build to help diagnose cached home-screen icons. */
-const MYLIFE_BUILD='2026-12-25-v7-compact-history';
+const MYLIFE_BUILD='2026-12-25-v7-modern-portfolio';
 async function mylifeCheckUpdate(){
   if(document.visibilityState!=='visible'||activeWorkout||!authenticated||!ready)return;
   try{
@@ -550,4 +622,3 @@ async function startWithRecovery(){
 }
 startWithRecovery();
 </script></body></html>
-
