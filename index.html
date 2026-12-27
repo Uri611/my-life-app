@@ -1081,7 +1081,7 @@ function tradeCashSplitMarkup(cash){
  (x.shortfall>0?'<p class="notice">Has reservat '+money(x.reserved)+', però et falten '+money(x.shortfall)+' d’efectiu per completar la reserva.</p>':'')+
  '<div class="trade-cash-estimate"><span>Interessos bruts anuals estimats · '+fmt(x.rate,2)+'%</span><strong class="success">'+money(x.gross)+'</strong></div>'+
  '<details class="trade-cash-editor"><summary>Editar distribució i interès</summary><form id="tradeCashSplitForm">'+
- field('Diners per estalviar (€)','tradeCashSavings','number',Math.min(x.reserved,x.positive),'min="0" max="'+x.positive+'" step="0.01" required')+
+ field('Diners per estalviar (€)','tradeCashSavings','number',x.reserved,'min="0" max="'+Math.max(x.reserved,x.positive)+'" step="0.01" required')+
  field('Interès anual estimat (%)','tradeCashRate','number',x.rate,'min="0" step="0.01" required')+
  '<p class="sub">La resta de l’efectiu queda disponible per invertir. El tipus d’interès és manual i no s’actualitza des del broker.</p><button class="primary modern-full" type="submit">Desar distribució</button></form></details>'+
  '<p class="sub">Separació només dins de MY LIFE; Trade Republic manté un únic saldo. No es mouen diners ni es registren interessos nous.</p></div>';
@@ -1090,8 +1090,8 @@ function bindTradeCashSplit(root){
  const form=root.querySelector('#tradeCashSplitForm');if(!form)return;
  form.onsubmit=e=>{
   e.preventDefault();
-  const amount=Number(val('tradeCashSavings')),rate=Number(val('tradeCashRate')),max=tradeCashSplit().positive;
-  if(!Number.isFinite(amount)||amount<0||amount>max||!Number.isFinite(rate)||rate<0||val('tradeCashSavings')===''||val('tradeCashRate')===''){alert('Introdueix imports vàlids. La reserva no pot superar l’efectiu total.');return;}
+  const amount=Number(val('tradeCashSavings')),rate=Number(val('tradeCashRate')),current=tradeCashSplit(),max=Math.max(current.positive,current.reserved);
+  if(!Number.isFinite(amount)||amount<0||amount>max||!Number.isFinite(rate)||rate<0||val('tradeCashSavings')===''||val('tradeCashRate')===''){alert('Introdueix imports vàlids. No pots augmentar la reserva per sobre de l’efectiu total.');return;}
   v7.settings.tradeCashAllocation={savings:Math.round(amount*100)/100,rate:Math.round(rate*100)/100};v7Save();render();
  };
 }
