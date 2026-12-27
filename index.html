@@ -449,6 +449,20 @@ nav#nav{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:400px){.sport-tabs{gap:4px}.sport-tabs button{font-size:12px;padding:10px 1px}}
 @media(max-width:355px){.sport-tabs{gap:3px}.sport-tabs button{font-size:11px;padding:9px 1px}}
 
+/* Distribució del saldo en efectiu, sense duplicar el patrimoni. */
+.trade-cash-split{display:grid;gap:8px;margin-top:8px;min-width:0}
+.trade-cash-split .modern-allocation{margin:3px 0 2px}
+.trade-cash-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid #365273;min-width:0}
+.trade-cash-row>span{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.trade-cash-row i{width:9px;height:9px;flex:0 0 9px;border-radius:50%}
+.trade-cash-row>strong{font-variant-numeric:tabular-nums;text-align:right;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.trade-cash-estimate{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;padding:5px 0}
+.trade-cash-estimate>span{color:var(--muted)}
+.trade-cash-estimate>strong{text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.trade-cash-editor{border:1px solid #3c5371;border-radius:11px;background:#16253a;overflow:hidden}
+.trade-cash-editor summary{cursor:pointer;padding:12px;font-size:13px;color:var(--accent);font-weight:600}
+.trade-cash-editor form{padding:0 12px 12px;display:grid;gap:10px}
+.trade-cash-split .notice{margin:0;font-size:12px}
 </style></head><body class="locked"><header><h1>MY LIFE <span class="pill">V7</span></h1><div class="sub" id="syncstatus">Dades desades en aquest dispositiu</div><button type="button" id="privacyShortcut" class="privacy-shortcut">🔒 Privacitat</button></header><nav id="nav"></nav><main id="app"></main><script>
 'use strict';
 const KEY='mylife_v3',CLOUD_KEY='mylife_v3_cloud'; // Mateixa clau: conserva les dades V3
@@ -1050,10 +1064,46 @@ function renderFinanceStats(){
  root.querySelector('#financePrev').onclick=()=>{financeMonth=shiftLocalMonth(financeMonth,-1);finances();};root.querySelector('#financeNext').onclick=()=>{financeMonth=shiftLocalMonth(financeMonth,1);finances();};root.querySelector('#financeMonth').onchange=e=>{financeMonth=e.target.value;finances();};
  root.querySelector('[data-back]').onclick=()=>{financeView='menu';render();};
 }
+/* Efectiu de Trade Republic: repartiment comptable sobre el saldo ja registrat. */
+function tradeCashSplit(cash=investmentCash()){
+ const config=v7.settings.tradeCashAllocation||{},round=x=>Math.round(x*100)/100;
+ const total=Number.isFinite(cash)?round(cash):0,positive=Math.max(0,total);
+ const reserved=Number.isFinite(Number(config.savings))?Math.max(0,round(Number(config.savings))):0;
+ const rate=config.rate!==null&&config.rate!==undefined&&config.rate!==''&&Number.isFinite(Number(config.rate))&&Number(config.rate)>=0?Number(config.rate):2.75;
+ const savings=Math.min(reserved,positive),available=round(positive-savings),shortfall=round(reserved-savings);
+ return {total,positive,reserved,rate,savings,available,shortfall,gross:positive*rate/100};
+}
+function tradeCashSplitMarkup(cash){
+ const x=tradeCashSplit(cash),groups=[{name:'Diners per estalviar',weight:x.positive?x.savings/x.positive*100:0,color:'#35b69a'},{name:'Disponible per invertir',weight:x.positive?x.available/x.positive*100:0,color:'#a68aeb'}];
+ return '<div class="trade-cash-split">'+(x.positive>0?stackedBar(groups,'Distribució de l’efectiu de Trade Republic'):'')+
+ '<div class="trade-cash-row"><span><i style="background:#35b69a"></i>Diners per estalviar</span><strong class="success">'+money(x.savings)+'</strong></div>'+
+ '<div class="trade-cash-row"><span><i style="background:#a68aeb"></i>Disponible per invertir</span><strong>'+money(x.available)+'</strong></div>'+
+ (x.shortfall>0?'<p class="notice">Has reservat '+money(x.reserved)+', però et falten '+money(x.shortfall)+' d’efectiu per completar la reserva.</p>':'')+
+ '<div class="trade-cash-estimate"><span>Interessos bruts anuals estimats · '+fmt(x.rate,2)+'%</span><strong class="success">'+money(x.gross)+'</strong></div>'+
+ '<details class="trade-cash-editor"><summary>Editar distribució i interès</summary><form id="tradeCashSplitForm">'+
+ field('Diners per estalviar (€)','tradeCashSavings','number',Math.min(x.reserved,x.positive),'min="0" max="'+x.positive+'" step="0.01" required')+
+ field('Interès anual estimat (%)','tradeCashRate','number',x.rate,'min="0" step="0.01" required')+
+ '<p class="sub">La resta de l’efectiu queda disponible per invertir. El tipus d’interès és manual i no s’actualitza des del broker.</p><button class="primary modern-full" type="submit">Desar distribució</button></form></details>'+
+ '<p class="sub">Separació només dins de MY LIFE; Trade Republic manté un únic saldo. No es mouen diners ni es registren interessos nous.</p></div>';
+}
+function bindTradeCashSplit(root){
+ const form=root.querySelector('#tradeCashSplitForm');if(!form)return;
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const amount=Number(val('tradeCashSavings')),rate=Number(val('tradeCashRate')),max=tradeCashSplit().positive;
+  if(!Number.isFinite(amount)||amount<0||amount>max||!Number.isFinite(rate)||rate<0||val('tradeCashSavings')===''||val('tradeCashRate')===''){alert('Introdueix imports vàlids. La reserva no pot superar l’efectiu total.');return;}
+  v7.settings.tradeCashAllocation={savings:Math.round(amount*100)/100,rate:Math.round(rate*100)/100};v7Save();render();
+ };
+}
+function tradeCashWarn(delta){
+ const x=tradeCashSplit();
+ return delta>=-0.000001||x.reserved<=0||x.total+delta>=x.reserved-0.000001||confirm('Aquest moviment reduirà l’efectiu per sota dels diners que has reservat per estalviar. Vols registrar-lo igualment?');
+}
 function renderInvestmentDashboard(){
  const hs=holdings(),acct=tradeAccounting(),cash=investmentCash(),total=acct.results.reduce((s,x)=>s+x.profit,0),month=acct.results.filter(x=>x.date.startsWith(today().slice(0,7))).reduce((s,x)=>s+x.profit,0);
  const items=[['operacions','＋','Registrar operació','Compres i vendes'],['historial','≡','Historial','Operacions'],['informe','📈','Informe mensual','Vendes i rendibilitat'],['rendibilitat','🏆','Rendibilitat per actiu','Beneficis per empresa'],['interessos','€','Interessos','Saldo remunerat'],['moviments','↔','Aportacions','Ingressos i retirades']];
- el().innerHTML='<div class="card modern-card"><h2>Inversions</h2><div class="modern-overview"><small>Disponible per invertir</small><strong class="'+tradeColor(cash)+'">'+money(cash)+'</strong></div><div class="modern-stats">'+compactStat('Benefici del mes',signedMoney(month),tradeColor(month))+compactStat('Benefici acumulat',signedMoney(total),tradeColor(total))+compactStat('Aportacions netes',money(db.cashflows.reduce((s,x)=>s+(x.type==='Ingrés'?1:-1)*n(x.amount),0)))+'</div><p class="sub">Saldo calculat segons els moviments registrats. Beneficis realitzats amb FIFO, incloses comissions.</p>'+(cash<0?'<p class="notice">Saldo negatiu. Comprova les aportacions i operacions registrades.</p>':'')+'</div>'+portfolioMarkup(hs,db.interest.reduce((s,x)=>s+n(x.amount),0))+'<div class="card modern-card"><h2>Gestió d’inversions</h2><div class="modern-menu">'+items.map(([v,icon,title,sub])=>'<button type="button" data-invest-view="'+v+'"><span>'+icon+'</span><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></button>').join('')+'</div></div>';
+ el().innerHTML='<div class="card modern-card"><h2>Inversions</h2><div class="modern-overview"><small>Efectiu total · Trade Republic</small><strong class="'+tradeColor(cash)+'">'+money(cash)+'</strong>'+tradeCashSplitMarkup(cash)+'</div><div class="modern-stats">'+compactStat('Benefici del mes',signedMoney(month),tradeColor(month))+compactStat('Benefici acumulat',signedMoney(total),tradeColor(total))+compactStat('Aportacions netes',money(db.cashflows.reduce((s,x)=>s+(x.type==='Ingrés'?1:-1)*n(x.amount),0)))+'</div><p class="sub">Saldo calculat segons els moviments registrats. Beneficis realitzats amb FIFO, incloses comissions.</p>'+(cash<0?'<p class="notice">Saldo negatiu. Comprova les aportacions i operacions registrades.</p>':'')+'</div>'+portfolioMarkup(hs,db.interest.reduce((s,x)=>s+n(x.amount),0))+'<div class="card modern-card"><h2>Gestió d’inversions</h2><div class="modern-menu">'+items.map(([v,icon,title,sub])=>'<button type="button" data-invest-view="'+v+'"><span>'+icon+'</span><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></button>').join('')+'</div></div>';
+ bindTradeCashSplit(el());
  el().querySelectorAll('[data-invest-view]').forEach(b=>b.onclick=()=>{investmentView=b.dataset.investView;editing=null;interestEditing=null;if(investmentView==='rendibilitat')tradeDetail=null;if(investmentView==='historial'){historyQuery='';historyMovement='Totes';historyAssetType='Tots';historyEditId=null;}render();});
 }
 
@@ -1309,13 +1359,15 @@ function investments(){if(investmentView==='menu'||investmentView==='cartera'){i
   if(!asset||!tradeClasses.includes(rawType)||qty<=0||price<0||fees<0){alert('Introdueix un actiu i imports vàlids.');return;}
   let rec={id:edit?.id||id(),date:val('date'),type,asset,assetType:rawType,qty,price,fees,notes:val('notes')};
   let candidate=edit?a.map(x=>x.id===edit.id?rec:x):a.concat(rec);if(!validTradeHistory(candidate)){alert('Aquesta operació deixaria alguna venda sense unitats suficients en la data indicada.');return;}
+  const cashEffect=t=>t?(isTradeSale(t)?1:-1)*n(t.qty||t.quantity)*n(t.price)-n(t.fees):0;
+  if(!tradeCashWarn(cashEffect(rec)-cashEffect(edit)))return;
   if(edit)Object.assign(edit,rec);else a.push(rec);if(edit&&historyEditId===edit.id)investmentView='historial';historyEditId=null;editing=null;save();investments();
  });
  document.getElementById('interestform').addEventListener('submit',e=>{e.preventDefault();let month=val('interestmonth'),amount=n(val('interestamount'));if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||amount<=0){alert('Introdueix un mes i un import positiu.');return;}let duplicate=db.interest.some(x=>x.month===month&&x.id!==interestEditing);if(duplicate){alert('Ja hi ha un registre per a aquest mes. Edita el registre existent.');return;}if(interestEdit){interestEdit.month=month;interestEdit.amount=amount;}else db.interest.push({id:id(),month,amount});interestEditing=null;save();investments();});
   document.getElementById('interestcancel')?.addEventListener('click',()=>{interestEditing=null;investments();});
   document.querySelectorAll('[data-interestedit]').forEach(b=>b.onclick=()=>{interestEditing=b.dataset.interestedit;investmentView='interessos';investments();});
   document.querySelectorAll('[data-interestdel]').forEach(b=>b.onclick=()=>{if(confirm('Eliminar aquest registre d’interessos?')){db.interest=db.interest.filter(x=>x.id!==b.dataset.interestdel);interestEditing=null;save();investments();}});
-  document.getElementById('cashform').addEventListener('submit',e=>{e.preventDefault();let amount=n(val('cashamount')),type=val('cashtype');if(amount<=0){alert('Introdueix un import positiu.');return;}if(type==='Retirada'&&amount>investmentCash()+1e-7){alert('La retirada supera el saldo disponible.');return;}db.cashflows.push({id:id(),date:val('cashdate'),type,amount,concept:val('cashconcept')});save();investments();});
+  document.getElementById('cashform').addEventListener('submit',e=>{e.preventDefault();let amount=n(val('cashamount')),type=val('cashtype');if(amount<=0){alert('Introdueix un import positiu.');return;}if(type==='Retirada'&&amount>investmentCash()+1e-7){alert('La retirada supera el saldo disponible.');return;}if(type==='Retirada'&&!tradeCashWarn(-amount))return;db.cashflows.push({id:id(),date:val('cashdate'),type,amount,concept:val('cashconcept')});save();investments();});
  document.getElementById('cancel')?.addEventListener('click',()=>{if(edit&&historyEditId===edit.id)investmentView='historial';historyEditId=null;editing=null;investments();});document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editing=b.dataset.edit;investmentView='operacions';investments();});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Eliminar operació?')){let next=a.filter(x=>x.id!==b.dataset.del);if(!validTradeHistory(next)){alert('No pots eliminar aquesta compra mentre hi hagi vendes que en depenen.');return;}db.trade=next;save();investments();}});document.querySelectorAll('[data-cashdel]').forEach(b=>b.onclick=()=>{if(confirm('Eliminar aquest moviment de diners?')){db.cashflows=db.cashflows.filter(x=>x.id!==b.dataset.cashdel);save();investments();}});}
 let cloud={url:'',anon:'',email:'',access:'',refresh:'',expires:0};try{cloud={...cloud,...JSON.parse(localStorage.getItem(CLOUD_KEY)||'{}')};}catch(e){}
 let syncTimer=null,syncBusy=false;
@@ -1349,7 +1401,7 @@ function privacy(){el().innerHTML=`<div class="card"><h2>Privacitat i sincronitz
 
 /* MY LIFE V7 - entorn local de proves, aïllat de Supabase */
 const V7_KEY='mylife_v7_prod';
-const v7defaults=()=>({plans:[],tasks:[],habits:[],habitLog:[],goals:[],weights:[],bankChecks:[],wealthSnapshots:[],settings:{homeOrder:['sport','economic','plans','habits','goals'],homeOpen:['sport','economic','plans','habits'],bankOpening:null}});
+const v7defaults=()=>({plans:[],tasks:[],habits:[],habitLog:[],goals:[],weights:[],bankChecks:[],wealthSnapshots:[],settings:{homeOrder:['sport','economic','plans','habits','goals'],homeOpen:['sport','economic','plans','habits'],bankOpening:null,tradeCashAllocation:{savings:0,rate:2.75}}});
 function v7init(){let v=v7defaults();try{v={...v,...JSON.parse(localStorage.getItem(V7_KEY)||'{}')};}catch(e){}for(let k of ['plans','tasks','habits','habitLog','goals','weights','bankChecks','wealthSnapshots'])if(!Array.isArray(v[k]))v[k]=[];v.settings={...v7defaults().settings,...v.settings};return v;}
 let v7=v7defaults(),lifeView='today',lifeMonth=today().slice(0,7),lifeDay=today(),v7Edit=null;
 function v7Save(){if(!authenticated||!ready)return;db.v7=v7;save();}
