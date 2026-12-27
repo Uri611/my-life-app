@@ -304,6 +304,11 @@ details[open]>summary .modern-chevron{transform:rotate(90deg)}
 .home-economic-period{flex:1;margin:0}
 @media(max-width:355px){.modern-card{padding:12px}.workout-exercise{padding:9px}.modern-entry summary{gap:6px}.category-icon{flex-basis:30px;height:30px}.modern-entry-name strong,.modern-entry-value{font-size:13px}.workout-set-head,.workout-set{grid-template-columns:20px minmax(0,.95fr) minmax(0,1fr) minmax(0,.75fr) 30px 24px;gap:3px}.work-config{gap:4px}}
 
+.picker-create{margin-top:8px;flex-shrink:0}
+.picker-create>summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600;padding:8px 0}
+.picker-create form{padding:10px;border:1px solid var(--line);border-radius:11px;background:#101a2b}
+.picker-create form .field{margin-bottom:8px}
+.picker-list{flex-shrink:1;min-height:70px}
 </style></head><body class="locked"><header><h1>MY LIFE <span class="pill">V7</span></h1><div class="sub" id="syncstatus">Dades desades en aquest dispositiu</div><button type="button" id="privacyShortcut" class="privacy-shortcut">🔒 Privacitat</button></header><nav id="nav"></nav><main id="app"></main><script>
 'use strict';
 const KEY='mylife_v3',CLOUD_KEY='mylife_v3_cloud'; // Mateixa clau: conserva les dades V3
@@ -355,9 +360,277 @@ function sportCalendar(){let events=new Map();const add=(date,type,label)=>{if(!
 
 const muscleGroups=['Pit','Esquena','Bíceps','Tríceps','Espatlles','Cames','Abdominals','Altres'];
 const exerciseName=x=>typeof x==='string'?x:x.name;
-const catalog=()=>{db.deletedExercises??=[];let names=new Set([...db.exercises.map(x=>x.name.toLowerCase()),...db.deletedExercises.map(x=>x.toLowerCase())]);for(let r of db.routines)for(let x of r.exercises||[]){let name=exerciseName(x);if(name&&!names.has(name.toLowerCase())){db.exercises.push({id:id(),name,group:'Altres'});names.add(name.toLowerCase());}}};
+/* Biblioteca preinstal·lada; les dades de l'usuari tenen prioritat.
+   Els exercicis de sèrie no es desen al núvol fins que l'usuari els personalitza. */
+const gymCatalogDefinitions={
+ 'Pit':[
+  'Press de banca pla amb barra|Press banca|Press banca pla|Press banca plano|Bench press|Press banca (barra)|Press de banca (barra)',
+  'Press de banca inclinat amb barra|Press banca inclinat (barra)|Press inclinado barra|Incline bench press',
+  'Press de banca declinat amb barra|Press banca declinat (barra)|Press declinado barra',
+  'Press de banca pla amb manuelles|Press banca (mancuerna)|Press banca pla (mancuerna)|Press banca plano mancuernas|Dumbbell bench press',
+  'Press de banca inclinat amb manuelles|Press Banca Inclinat (Mancuerna)|Press banca inclinat manuelles|Press inclinado mancuernas|Incline dumbbell press',
+  'Press de banca declinat amb manuelles|Press banca declinat (mancuerna)|Press declinado mancuernas',
+  'Press de pit en màquina|Press pecho máquina|Chest press',
+  'Press de pit inclinat en màquina|Press inclinado máquina',
+  'Press de pit unilateral en màquina|Press de pecho unilateral máquina',
+  'Press de banca a la multipower|Press banca Smith|Press banca multipower',
+  'Press inclinat a la multipower|Press inclinado Smith',
+  'Obertures planes amb manuelles|Aperturas mancuernas|Dumbbell fly',
+  'Obertures inclinades amb manuelles|Aperturas inclinadas mancuernas',
+  'Obertures en màquina (pec deck)|Contractora|Pec deck|Mariposa pecho',
+  'Creuaments de politja|Cables Creuats|Cruce de poleas|Cable crossover',
+  'Creuaments de politja de dalt a baix|Cruce poleas altas|High to low cable fly',
+  'Creuaments de politja de baix a dalt|Cruce poleas bajas|Low to high cable fly',
+  'Obertures amb politja al banc pla|Aperturas polea banco plano',
+  'Flexions de braços|Flexiones|Push ups|Pushups',
+  'Flexions amb peus elevats|Flexiones declinadas',
+  'Flexions amb mans elevades|Flexiones inclinadas',
+  'Fons en paral·leles per a pit|Fondos pecho|Chest dips',
+  'Pullover amb manuella|Pullover mancuerna'
+ ],
+ 'Esquena':[
+  'Dominades pronades|Dominadas pronas|Pull ups|Dominades',
+  'Dominades supinades|Dominadas supinas|Chin ups',
+  'Dominades amb agafada neutra|Dominadas agarre neutro',
+  'Dominades assistides|Dominadas asistidas',
+  'Jaló al pit amb agafada ampla|Jalón al pecho|Jalon al pecho|Lat pulldown|Jaló al pit',
+  'Jaló al pit amb agafada estreta|Jalón agarre estrecho',
+  'Jaló al pit amb agafada supinada|Jalón supino',
+  'Jaló al pit amb agafada neutra|Jalón agarre neutro',
+  'Jaló a una mà|Jalón unilateral|Single arm pulldown',
+  'Jaló amb braços estesos|Jalón brazos rectos|Straight arm pulldown|Pullover polea',
+  'Rem amb barra|Remo con barra|Barbell row',
+  'Rem amb barra supinat|Remo barra supino',
+  'Rem Pendlay|Remo Pendlay|Pendlay row',
+  'Rem amb manuella a una mà|Remo mancuerna|One arm dumbbell row',
+  'Rem amb manuelles al banc inclinat|Remo banco inclinado|Chest supported dumbbell row',
+  'Rem amb barra T|Remo barra T|T bar row',
+  'Rem amb barra T amb suport al pit|Remo barra T pecho apoyado',
+  'Rem assegut a la politja amb agafada estreta|Remo polea baja|Remo sentado estrecho|Seated cable row',
+  'Rem assegut a la politja amb agafada ampla|Remo polea agarre ancho',
+  'Rem unilateral a la politja|Remo polea unilateral',
+  'Rem en màquina|Remo máquina|Machine row',
+  'Rem unilateral en màquina|Remo máquina unilateral',
+  'Rem alt en màquina|High row|Remo alto máquina',
+  'Rem a la multipower|Remo Smith',
+  'Rem invertit|Remo invertido|Inverted row',
+  'Pes mort convencional|Peso muerto convencional|Deadlift|Peso muerto',
+  'Extensions lumbars al banc|Hiperextensiones|Back extension',
+  'Extensions lumbars en màquina|Máquina lumbar',
+  'Encongiments d’espatlles amb barra|Encogimientos barra|Barbell shrugs',
+  'Encongiments d’espatlles amb manuelles|Encogimientos mancuernas|Dumbbell shrugs'
+ ],
+ 'Bíceps':[
+  'Curl de bíceps amb barra recta|Curl bíceps barra|Curl barra recta|Barbell curl',
+  'Curl de bíceps amb barra Z|Curl barra Z|Curl EZ',
+  'Curl de bíceps altern amb manuelles|Curl alterno mancuernas|Dumbbell curl',
+  'Curl de bíceps simultani amb manuelles|Curl simultáneo mancuernas',
+  'Curl martell amb manuelles|Curl martillo|Hammer curl',
+  'Curl martell creuat|Curl martillo cruzado',
+  'Curl inclinat amb manuelles|Curl inclinado mancuernas|Incline dumbbell curl',
+  'Curl concentrat|Curl concentrado|Concentration curl',
+  'Curl al banc Scott amb barra Z|Curl predicador|Curl Scott barra|Preacher curl',
+  'Curl al banc Scott amb manuella|Curl predicador mancuerna',
+  'Curl al banc Scott en màquina|Curl predicador máquina',
+  'Curl a la politja baixa amb barra|Curl polea baja|Cable curl',
+  'Curl unilateral a la politja baixa|Curl polea unilateral',
+  'Curl Bayesià a la politja|Bayesian curl|Curl bayesiano',
+  'Curl martell a la politja amb corda|Curl martillo polea',
+  'Curl a les politges altes|Curl poleas altas',
+  'Curl invers amb barra Z|Curl inverso barra|Reverse curl',
+  'Curl aranya al banc inclinat|Spider curl|Curl araña',
+  'Curl de bíceps en màquina|Curl bíceps máquina'
+ ],
+ 'Tríceps':[
+  'Extensions de tríceps a la politja amb corda|Tríceps cuerda|Extensiones tríceps cuerda|Rope pushdown',
+  'Extensions de tríceps a la politja amb barra recta|Tríceps barra polea|Pushdown barra|Triceps pushdown',
+  'Extensions de tríceps a la politja amb barra V|Tríceps barra V',
+  'Extensions unilaterals a la politja|Extensión tríceps unilateral polea',
+  'Extensions a la politja amb agafada inversa|Tríceps agarre inverso',
+  'Extensions de tríceps per sobre del cap amb corda|Tríceps cuerda sobre cabeza|Overhead cable triceps extension',
+  'Extensions unilaterals per sobre del cap a la politja|Tríceps unilateral sobre cabeza polea',
+  'Press francès amb barra Z|Press francés barra Z|Skull crushers',
+  'Press francès amb manuelles|Press francés mancuernas',
+  'Extensions de tríceps assegut amb manuella|Extensión tríceps mancuerna sentado|French press dumbbell',
+  'Extensions de tríceps unilateral amb manuella|Extensión unilateral mancuerna',
+  'Puntada de tríceps amb manuella|Patada tríceps|Triceps kickback',
+  'Puntada de tríceps a la politja|Patada tríceps polea',
+  'Press de banca amb agafada estreta|Press banca agarre cerrado|Close grip bench press',
+  'Fons en paral·leles per a tríceps|Fondos tríceps|Triceps dips',
+  'Fons en màquina assistida|Fondos asistidos',
+  'Fons en màquina assegut|Fondos máquina|Seated dip machine',
+  'Flexions amb mans juntes|Flexiones diamante|Diamond push ups',
+  'Extensions de tríceps en màquina|Máquina tríceps'
+ ],
+ 'Espatlles':[
+  'Press militar dempeus amb barra|Press militar barra|Overhead press',
+  'Press militar assegut amb barra|Press militar sentado barra',
+  'Press d’espatlles assegut amb manuelles|Press hombro mancuernas|Press militar mancuernas|Dumbbell shoulder press',
+  'Press d’espatlles dempeus amb manuelles|Press mancuernas de pie',
+  'Press Arnold|Arnold press',
+  'Press d’espatlles en màquina|Press hombro máquina|Shoulder press máquina',
+  'Press d’espatlles a la multipower|Press militar Smith',
+  'Press Landmine unilateral|Landmine press',
+  'Elevacions laterals amb manuelles|Elevaciones laterales mancuernas|Lateral raises',
+  'Elevacions laterals assegut amb manuelles|Elevaciones laterales sentado',
+  'Elevacions laterals a la politja|Elevaciones laterales polea',
+  'Elevacions laterals en màquina|Elevaciones laterales máquina',
+  'Elevacions frontals amb manuelles|Elevaciones frontales mancuernas',
+  'Elevacions frontals amb barra|Elevaciones frontales barra',
+  'Elevacions frontals a la politja|Elevaciones frontales polea',
+  'Obertures posteriors amb manuelles|Pájaros mancuernas|Reverse fly',
+  'Obertures posteriors a les politges|Pájaros polea|Reverse cable fly',
+  'Obertures posteriors en màquina|Pec deck inverso|Reverse pec deck',
+  'Face pull amb corda|Face pull|Tirón a la cara',
+  'Rem al mentó amb barra Z|Remo al mentón|Upright row',
+  'Rem al mentó a la politja|Remo al mentón polea',
+  'Rotació externa a la politja|Rotación externa hombro',
+  'Rotació interna a la politja|Rotación interna hombro'
+ ],
+ 'Cames':[
+  'Esquat posterior amb barra|Sentadilla|Sentadilla trasera|Back squat|Squat',
+  'Esquat frontal amb barra|Sentadilla frontal|Front squat',
+  'Esquat a la multipower|Sentadilla Smith',
+  'Esquat Goblet amb manuella|Sentadilla goblet|Goblet squat',
+  'Esquat amb pes corporal|Sentadilla peso corporal|Bodyweight squat',
+  'Esquat sumo amb manuella|Sentadilla sumo',
+  'Esquat búlgar amb manuelles|Sentadilla búlgara|Bulgarian split squat',
+  'Esquat Hack en màquina|Hack squat|Sentadilla hack',
+  'Esquat pèndol en màquina|Pendulum squat|Sentadilla pendular',
+  'Esquat amb cinturó|Belt squat',
+  'Premsa de cames inclinada|Prensa inclinada|Leg press|Prensa',
+  'Premsa de cames horitzontal|Prensa horizontal',
+  'Premsa de cames unilateral|Prensa unilateral',
+  'Extensions de quàdriceps|Extensiones de cuádriceps|Leg extension|Extensiones piernas',
+  'Extensions de quàdriceps unilaterals|Extensión cuádriceps unilateral',
+  'Gambades caminant amb manuelles|Zancadas andando|Walking lunges',
+  'Gambades enrere amb manuelles|Zancadas atrás|Reverse lunges',
+  'Gambades endavant amb manuelles|Zancadas adelante|Forward lunges',
+  'Gambades laterals|Zancadas laterales',
+  'Pujades al calaix amb manuelles|Step ups|Subidas al cajón',
+  'Pes mort romanès amb barra|Peso muerto rumano|Romanian deadlift|RDL',
+  'Pes mort romanès amb manuelles|Peso muerto rumano mancuernas',
+  'Pes mort romanès a una cama|Peso muerto rumano unilateral',
+  'Pes mort sumo amb barra|Peso muerto sumo|Sumo deadlift',
+  'Pes mort amb barra hexagonal|Peso muerto barra hexagonal|Trap bar deadlift',
+  'Curl femoral assegut|Curl femoral sentado|Seated leg curl',
+  'Curl femoral estirat|Curl femoral tumbado|Lying leg curl',
+  'Curl femoral dempeus unilateral|Curl femoral de pie',
+  'Curl nòrdic d’isquiotibials|Curl nórdico|Nordic hamstring curl',
+  'Bon dia amb barra|Buenos días barra|Good morning',
+  'Hip thrust amb barra|Hip thrust|Empuje cadera',
+  'Hip thrust en màquina|Hip thrust máquina',
+  'Hip thrust unilateral|Hip thrust una pierna',
+  'Pont de glutis|Puente glúteos|Glute bridge',
+  'Puntada de gluti a la politja|Patada glúteo polea|Cable kickback glute',
+  'Puntada de gluti en màquina|Patada glúteo máquina',
+  'Abducció de maluc en màquina|Abductores máquina|Abducción cadera',
+  'Adducció de maluc en màquina|Aductores máquina|Aducción cadera',
+  'Abducció de maluc a la politja|Abductores polea',
+  'Adducció de maluc a la politja|Aductores polea',
+  'Elevacions de bessons dempeus|Gemelos de pie|Standing calf raise',
+  'Elevacions de bessons assegut|Gemelos sentado|Seated calf raise',
+  'Elevacions de bessons a la premsa|Gemelos en prensa',
+  'Elevacions de bessons a la multipower|Gemelos Smith',
+  'Elevacions de bessons a una cama|Gemelos unilateral',
+  'Elevacions de tibial anterior|Tibialis raises'
+ ],
+ 'Abdominals':[
+  'Crunch abdominal a terra|Crunch|Abdominales suelo',
+  'Crunch abdominal en màquina|Crunch máquina|Abdominales máquina',
+  'Crunch abdominal a la politja|Crunch polea|Cable crunch',
+  'Crunch abdominal al banc declinat|Crunch banco declinado',
+  'Crunch invers|Crunch inverso|Reverse crunch',
+  'Abdominals bicicleta|Bicicleta abdominal|Bicycle crunch',
+  'Elevacions de genolls penjat|Elevaciones rodillas colgado',
+  'Elevacions de cames penjat|Elevaciones piernas colgado|Hanging leg raise',
+  'Elevacions de cames estirat|Elevaciones piernas tumbado',
+  'Elevacions de genolls a la cadira romana|Elevaciones rodillas silla romana',
+  'Planxa frontal|Plancha abdominal|Plank',
+  'Planxa lateral|Plancha lateral|Side plank',
+  'Roda abdominal|Rueda abdominal|Ab wheel',
+  'Press Pallof a la politja|Pallof press',
+  'Rotacions amb politja|Woodchopper|Leñador polea',
+  'Rotacions russes|Russian twists|Giros rusos',
+  'Dead bug|Bicho muerto',
+  'Bird dog',
+  'Hollow hold',
+  'Inclinacions laterals amb manuella|Flexiones laterales mancuerna',
+  'Mountain climbers|Escaladores'
+ ],
+ 'Altres':[
+  'Passeig del granger|Paseo del granjero|Farmer walk|Farmer carry',
+  'Passeig unilateral amb pes|Suitcase carry',
+  'Curl de canell amb barra|Curl muñeca|Wrist curl',
+  'Curl invers de canell|Curl muñeca inverso',
+  'Suspensió a la barra|Dead hang',
+  'Press amb kettlebell|Kettlebell press',
+  'Swing amb kettlebell|Kettlebell swing',
+  'Carregada de potència|Power clean',
+  'Arrencada de potència|Power snatch',
+  'Thruster amb manuelles|Dumbbell thruster',
+  'Thruster amb barra|Barbell thruster',
+  'Burpees',
+  'Salt al calaix|Box jump',
+  'Trineu d’empenta|Sled push',
+  'Trineu d’arrossegament|Sled pull',
+  'Cordes de batalla|Battle ropes',
+  'Turkish get-up|Levantamiento turco',
+  'Llançament de pilota medicinal|Medicine ball slam'
+ ]
+};
+const exerciseKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const gymDefaults=Object.entries(gymCatalogDefinitions).flatMap(([group,items])=>items.map(line=>{
+ const [name,...aliases]=line.split('|');
+ return {id:'gym-default-'+exerciseKey(name).replace(/ /g,'-'),name,group,aliases};
+}));
+const gymDefaultMap=new Map();
+for(const e of gymDefaults)for(const label of [e.name,...e.aliases])gymDefaultMap.set(exerciseKey(label),e);
+const defaultForExercise=name=>gymDefaultMap.get(exerciseKey(name));
+const sameExercise=(a,b)=>{const aKey=exerciseKey(a),bKey=exerciseKey(b);return aKey===bKey||!!(gymDefaultMap.get(aKey)&&gymDefaultMap.get(aKey)===gymDefaultMap.get(bKey));};
+function gymCatalog(){
+ const custom=db.exercises.filter(x=>x&&x.name);
+ const customNames=new Set(custom.map(x=>exerciseKey(x.name))),customIds=new Set(custom.map(x=>x.id));
+ const hidden=new Set((db.deletedExercises||[]).map(exerciseKey));
+ const shadowed=new Set([...customNames,...hidden].map(key=>gymDefaultMap.get(key)?.id).filter(Boolean));
+ return [...custom,...gymDefaults.filter(x=>!customIds.has(x.id)&&!shadowed.has(x.id)&&!customNames.has(exerciseKey(x.name))&&![x.name,...x.aliases].some(label=>hidden.has(exerciseKey(label))))];
+}
+function gymExerciseMatches(e,query){
+ const words=exerciseKey(query).split(' ').filter(Boolean);
+ if(!words.length)return true;
+ const d=defaultForExercise(e.name);
+ const hay=[e.name,e.group,...(e.aliases||[]),...(d?[d.name,...d.aliases]:[])].map(exerciseKey).join(' ');
+ // The same names remain usable in searches using Catalan or Spanish equipment terms.
+ const alternatives={mancuerna:['mancuerna','manuella','manuelles'],mancuernas:['mancuernas','manuelles','manuella'],manuelles:['manuelles','manuella','mancuerna','mancuernas'],manuella:['manuella','manuelles','mancuerna','mancuernas'],polea:['polea','politja','politges'],poleas:['poleas','politja','politges'],politja:['politja','politges','polea','poleas'],maquina:['maquina'],sentadilla:['sentadilla','esquat'],esquat:['esquat','sentadilla'],jalon:['jalon','jalo'],remo:['remo','rem']};
+ return words.every(w=>(alternatives[w]||[w]).some(alt=>hay.includes(alt)));
+}
+function rememberDeletedExercise(name){
+ if(name&&!db.deletedExercises.some(x=>exerciseKey(x)===exerciseKey(name)))db.deletedExercises.push(name);
+}
+function exerciseDuplicate(name,ignoreId=null){
+ return gymCatalog().find(x=>x.id!==ignoreId&&sameExercise(x.name,name));
+}
+function addPersonalExercise(name,group){
+ const duplicate=exerciseDuplicate(name);
+ if(duplicate)return duplicate;
+ const created={id:id(),name,group};
+ db.deletedExercises=db.deletedExercises.filter(x=>!sameExercise(x,name));
+ db.exercises.push(created);save();return created;
+}
+
+const catalog=()=>{
+ db.deletedExercises??=[];
+ const names=new Set(db.exercises.map(x=>exerciseKey(x.name))),deleted=new Set(db.deletedExercises.map(exerciseKey));
+ for(const r of db.routines)for(const x of r.exercises||[]){
+  const name=exerciseName(x),key=exerciseKey(name),d=defaultForExercise(name);
+  if(!key||names.has(key)||deleted.has(key)||d?.name===name)continue;
+  if(d&&[d.name,...d.aliases].some(alias=>deleted.has(exerciseKey(alias))))continue;
+  // Preserve the original name used in routines; previous sets are indexed by that name.
+  db.exercises.push({id:id(),name,group:d?.group||'Altres'});names.add(key);
+ }
+};
 const exSelect=(name='exerciseChoice')=>'<div class="field"><label>Grup muscular</label><select id="groupChoice">'+muscleGroups.map(g=>'<option '+(g===exerciseGroup?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select></div><div class="field"><label>Exercici</label><select id="'+name+'"></select></div>';
-function bindExSelect(root,cb){let group=root.querySelector('#groupChoice'),select=root.querySelector('#exerciseChoice');if(!group||!select)return;const refresh=()=>{exerciseGroup=group.value;select.innerHTML=db.exercises.filter(x=>x.group===exerciseGroup).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');};group.onchange=refresh;refresh();if(cb)root.querySelector('#addSelected').onclick=()=>{let x=db.exercises.find(x=>x.id===select.value);if(!x){alert('Primer crea un exercici en la biblioteca.');return;}cb(x);};}
+function bindExSelect(root,cb){let group=root.querySelector('#groupChoice'),select=root.querySelector('#exerciseChoice');if(!group||!select)return;const refresh=()=>{exerciseGroup=group.value;select.innerHTML=gymCatalog().filter(x=>x.group===exerciseGroup).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');};group.onchange=refresh;refresh();if(cb)root.querySelector('#addSelected').onclick=()=>{let x=gymCatalog().find(x=>x.id===select.value);if(!x){alert('Primer crea un exercici en la biblioteca.');return;}cb(x);};}
 /* V7: biblioteca, rutines i sessió amb dades compatibles amb V6/V7. */
 let gymLibraryGroup='Tots',gymLibraryQuery='',gymHistoryMonth='Tots',gymHistoryRoutine='Totes',libraryEditId=null,gymLibraryForm=false,workFinishOpen=false;
 const validWorkSets=e=>(e?.sets||[]).filter(s=>s.done);
@@ -369,17 +642,25 @@ function lastExerciseSets(name){
 }
 function previousSetText(s){return s&&s.kg!==''&&s.reps!==''?precise(s.kg)+' × '+units(s.reps):'—';}
 function exercisePicker(onPick){
- const old=document.getElementById('exercisePickerModal');if(old)old.remove();
+ catalog();const old=document.getElementById('exercisePickerModal');if(old)old.remove();
  let picked=new Set(),group='Tots',query='';
  const modal=document.createElement('div');modal.id='exercisePickerModal';modal.className='modern-modal';
- modal.innerHTML='<div class="modern-modal-panel" role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div class="modern-head"><h2 id="pickerTitle">Afegir exercicis</h2><button class="modern-icon-button" id="pickerClose" aria-label="Tancar">×</button></div>'+field('Cerca exercici','pickerSearch','search','','placeholder="Nom de l’exercici" autocomplete="off"')+select('Grup muscular','pickerGroup',['Tots',...muscleGroups],'Tots')+'<div class="picker-list" id="pickerList"></div><button class="primary modern-full" id="pickerSave" disabled>Afegir seleccionats</button></div>';
+ modal.innerHTML='<div class="modern-modal-panel" role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div class="modern-head"><h2 id="pickerTitle">Afegir exercicis</h2><button class="modern-icon-button" id="pickerClose" aria-label="Tancar">×</button></div>'+field('Cerca exercici','pickerSearch','search','','placeholder="Nom de l’exercici" autocomplete="off"')+select('Grup muscular','pickerGroup',['Tots',...muscleGroups],'Tots')+'<div class="picker-list" id="pickerList"></div><details class="picker-create" id="pickerCreate"><summary>+ Crear exercici si no hi és</summary><form id="pickerCreateForm">'+field('Nom del nou exercici','pickerCreateName','text','','required')+select('Grup muscular','pickerCreateGroup',muscleGroups,exerciseGroup)+'<button class="modern-full" type="submit">Crear i seleccionar</button></form></details><button class="primary modern-full" id="pickerSave" disabled>Afegir seleccionats</button></div>';
  document.body.appendChild(modal);
  const list=modal.querySelector('#pickerList'),saveBtn=modal.querySelector('#pickerSave');
  const update=()=>{saveBtn.disabled=!picked.size;saveBtn.textContent='Afegir '+picked.size+' '+(picked.size===1?'exercici':'exercicis');};
- const refresh=()=>{let q=tradeHistorySearchKey(query),items=db.exercises.filter(x=>(group==='Tots'||x.group===group)&&(!q||tradeHistorySearchKey(x.name).includes(q))).slice().sort((a,b)=>a.name.localeCompare(b.name,'ca'));list.innerHTML=items.map(x=>'<label class="picker-row"><span><strong>'+esc(x.name)+'</strong><small>'+esc(x.group||'Altres')+'</small></span><input type="checkbox" data-pick="'+esc(x.id)+'" '+(picked.has(x.id)?'checked':'')+'></label>').join('')||'<p class="sub">No hi ha exercicis. Pots crear-ne a la biblioteca.</p>';list.querySelectorAll('[data-pick]').forEach(x=>x.onchange=()=>{x.checked?picked.add(x.dataset.pick):picked.delete(x.dataset.pick);update();});update();};
+ const refresh=()=>{let items=gymCatalog().filter(x=>(group==='Tots'||x.group===group)&&gymExerciseMatches(x,query)).slice().sort((a,b)=>a.name.localeCompare(b.name,'ca'));list.innerHTML=items.map(x=>'<label class="picker-row"><span><strong>'+esc(x.name)+'</strong><small>'+esc(x.group||'Altres')+'</small></span><input type="checkbox" data-pick="'+esc(x.id)+'" '+(picked.has(x.id)?'checked':'')+'></label>').join('')||'<p class="sub">No hi ha exercicis. Pots crear-ne a la biblioteca.</p>';list.querySelectorAll('[data-pick]').forEach(x=>x.onchange=()=>{x.checked?picked.add(x.dataset.pick):picked.delete(x.dataset.pick);update();});update();};
  const close=()=>modal.remove();modal.querySelector('#pickerClose').onclick=close;modal.onclick=e=>{if(e.target===modal)close();};modal.onkeydown=e=>{if(e.key==='Escape')close();};
  modal.querySelector('#pickerSearch').oninput=e=>{query=e.target.value;refresh();};modal.querySelector('#pickerGroup').onchange=e=>{group=e.target.value;refresh();};
- saveBtn.onclick=()=>{const result=[...picked].map(id=>db.exercises.find(x=>x.id===id)).filter(Boolean);close();onPick(result);};refresh();
+ const create=modal.querySelector('#pickerCreate'),createName=modal.querySelector('#pickerCreateName'),createGroup=modal.querySelector('#pickerCreateGroup');
+ create.addEventListener('toggle',()=>{if(create.open){createName.value=query;createGroup.value=group==='Tots'?exerciseGroup:group;}});
+ modal.querySelector('#pickerCreateForm').onsubmit=e=>{
+  e.preventDefault();const name=createName.value.trim();if(!name)return;
+  const duplicate=exerciseDuplicate(name),item=duplicate||addPersonalExercise(name,createGroup.value);
+  if(duplicate)alert('Aquest exercici ja hi és: '+item.name+'. L’hem seleccionat.');
+  picked.add(item.id);group='Tots';query=item.name;modal.querySelector('#pickerSearch').value=query;modal.querySelector('#pickerGroup').value=group;create.open=false;refresh();
+ };
+ saveBtn.onclick=()=>{const available=gymCatalog(),result=[...picked].map(id=>available.find(x=>x.id===id)).filter(Boolean);close();onPick(result);};refresh();
 }
 function gymRoutineCards(root,startOnly=false){
  root.innerHTML=back('Gimnàs')+'<div class="card modern-card"><div class="modern-head"><h2>'+(startOnly?'Iniciar entrenament':'Les meves rutines')+'</h2>'+(!startOnly?'<button class="primary" id="newRoutine">+ Nova</button>':'')+'</div>'+(startOnly?'<button class="primary modern-full" id="freeWorkout">▶ Entrenament lliure</button><h3 class="modern-section-title">Tria una rutina</h3>':'')+(db.routines.map(r=>{
@@ -403,19 +684,29 @@ function gymRoutineEditor(root){
  submit(()=>{let name=val('rname').trim();if(!name||!chosen.length){alert('Posa un nom i almenys un exercici.');return;}if(r){r.name=name;r.exercises=chosen;}else db.routines.push({id:id(),name,exercises:chosen});routineEdit=null;save();gymView='rutines';gym();});draw();
 }
 function renderGymLibrary(root){
- const edit=db.exercises.find(x=>x.id===libraryEditId);
+ const edit=gymCatalog().find(x=>x.id===libraryEditId);
  root.innerHTML=back('Gimnàs')+'<div class="card modern-card"><div class="modern-head"><h2>Exercicis</h2><button class="primary" id="libraryNew">+ Nou</button></div>'+(gymLibraryForm?'<form id="entry" class="modern-detail">'+field('Nom de l’exercici','exname','text',edit?.name||'','required')+select('Grup muscular','exgroup',muscleGroups,edit?.group||(gymLibraryGroup==='Tots'?exerciseGroup:gymLibraryGroup))+'<div class="modern-actions"><button type="submit" class="primary">'+(edit?'Desar canvis':'Afegir exercici')+'</button><button type="button" id="libraryCancel">Cancel·lar</button></div></form>':'')+field('Cerca exercici','librarySearch','search',gymLibraryQuery,'placeholder="Nom de l’exercici" autocomplete="off"')+'<div id="libraryGroups" class="gym-groups"></div><div class="modern-head modern-section-title"><h3 id="libraryHeading"></h3><button id="libraryAll" type="button">Tots</button></div><div id="libraryList"></div></div>';
  const groups=root.querySelector('#libraryGroups'),list=root.querySelector('#libraryList');
- const refresh=()=>{const q=tradeHistorySearchKey(gymLibraryQuery);groups.innerHTML=muscleGroups.map(g=>'<button data-library-group="'+esc(g)+'" class="'+(gymLibraryGroup===g?'primary':'')+'"><strong>'+esc(g)+'</strong><small>'+db.exercises.filter(x=>x.group===g).length+' exercicis</small></button>').join('');
- const rows=db.exercises.filter(x=>(gymLibraryGroup==='Tots'||x.group===gymLibraryGroup)&&(!q||tradeHistorySearchKey(x.name).includes(q))).slice().sort((a,b)=>a.name.localeCompare(b.name,'ca'));
- root.querySelector('#libraryHeading').textContent=gymLibraryGroup==='Tots'?'Tots els exercicis':gymLibraryGroup;
+ const refresh=()=>{const available=gymCatalog();groups.innerHTML=muscleGroups.map(g=>'<button data-library-group="'+esc(g)+'" class="'+(gymLibraryGroup===g?'primary':'')+'"><strong>'+esc(g)+'</strong><small>'+available.filter(x=>x.group===g).length+' exercicis</small></button>').join('');
+ const rows=available.filter(x=>(gymLibraryGroup==='Tots'||x.group===gymLibraryGroup)&&gymExerciseMatches(x,gymLibraryQuery)).slice().sort((a,b)=>a.name.localeCompare(b.name,'ca'));
+ root.querySelector('#libraryHeading').textContent=(gymLibraryGroup==='Tots'?'Tots els exercicis':gymLibraryGroup)+' ('+rows.length+')';
  list.innerHTML=rows.map(x=>'<details class="modern-entry"><summary><span class="category-icon">🏋️</span><span class="modern-entry-name"><strong>'+esc(x.name)+'</strong><small>'+esc(x.group||'Altres')+'</small></span><span></span><span class="modern-chevron">›</span></summary><div class="modern-actions modern-detail"><button data-library-edit="'+esc(x.id)+'">Editar</button><button class="danger" data-library-del="'+esc(x.id)+'">Eliminar</button></div></details>').join('')||'<p class="sub">No hi ha exercicis en aquesta selecció.</p>';};
  root.querySelector('#libraryNew').onclick=()=>{libraryEditId=null;gymLibraryForm=true;gym();};root.querySelector('#libraryCancel')?.addEventListener('click',()=>{libraryEditId=null;gymLibraryForm=false;gym();});
  root.querySelector('#librarySearch').oninput=e=>{gymLibraryQuery=e.target.value;refresh();};
  groups.onclick=e=>{const b=e.target.closest('[data-library-group]');if(b){gymLibraryGroup=b.dataset.libraryGroup;exerciseGroup=gymLibraryGroup;refresh();}};
  root.querySelector('#libraryAll').onclick=()=>{gymLibraryGroup='Tots';refresh();};
- list.onclick=e=>{let b=e.target.closest('[data-library-edit],[data-library-del]');if(!b)return;if(b.dataset.libraryEdit){libraryEditId=b.dataset.libraryEdit;gymLibraryForm=true;gym();return;}if(confirm('Eliminar de la biblioteca? Les rutines i els entrenaments guardats no s’esborraran.')){let x=db.exercises.find(x=>x.id===b.dataset.libraryDel);if(x&&!db.deletedExercises.includes(x.name))db.deletedExercises.push(x.name);db.exercises=db.exercises.filter(x=>x.id!==b.dataset.libraryDel);save();gym();}};
- if(gymLibraryForm)submit(()=>{const name=val('exname').trim(),group=val('exgroup');if(!name)return;if(db.exercises.some(x=>x.id!==edit?.id&&x.name.toLowerCase()===name.toLowerCase())){alert('Aquest exercici ja existeix.');return;}db.deletedExercises=db.deletedExercises.filter(x=>x.toLowerCase()!==name.toLowerCase());if(edit){const old=edit.name;if(old!==name){if(!db.deletedExercises.includes(old))db.deletedExercises.push(old);db.routines.forEach(r=>{r.exercises=(r.exercises||[]).map(x=>exerciseName(x)===old?(typeof x==='string'?name:{...x,name}):x);});}edit.name=name;edit.group=group;}else db.exercises.push({id:id(),name,group});gymLibraryForm=false;libraryEditId=null;gymLibraryGroup=group;gymLibraryQuery='';save();gym();});
+ list.onclick=e=>{let b=e.target.closest('[data-library-edit],[data-library-del]');if(!b)return;if(b.dataset.libraryEdit){libraryEditId=b.dataset.libraryEdit;gymLibraryForm=true;gym();return;}if(confirm('Eliminar de la biblioteca? Les rutines i els entrenaments guardats no s’esborraran.')){let x=gymCatalog().find(x=>x.id===b.dataset.libraryDel);if(x)rememberDeletedExercise(x.name);db.exercises=db.exercises.filter(x=>x.id!==b.dataset.libraryDel);save();gym();}};
+ if(gymLibraryForm)submit(()=>{
+  const name=val('exname').trim(),group=val('exgroup');if(!name)return;
+  const duplicate=exerciseDuplicate(name,edit?.id);if(duplicate){alert('Aquest exercici ja existeix: '+duplicate.name);return;}
+  db.deletedExercises=db.deletedExercises.filter(x=>!sameExercise(x,name));
+  if(edit){
+   const old=edit.name;if(old!==name){rememberDeletedExercise(old);db.routines.forEach(r=>{r.exercises=(r.exercises||[]).map(x=>exerciseName(x)===old?(typeof x==='string'?name:{...x,name}):x);});}
+   const stored=db.exercises.find(x=>x.id===edit.id);
+   if(stored)Object.assign(stored,{name,group});else db.exercises.push({id:edit.id,name,group});
+  }else db.exercises.push({id:id(),name,group});
+  gymLibraryForm=false;libraryEditId=null;gymLibraryGroup=group;gymLibraryQuery='';save();gym();
+ });
  refresh();
 }
 function workoutHistoryMarkup(rows){
@@ -970,7 +1261,7 @@ function v7Privacy(){el().innerHTML='<div class="card"><h2>🔒 MY LIFE V7 · En
 
 
 /* PWA: show the deployed build to help diagnose cached home-screen icons. */
-const MYLIFE_BUILD='2026-12-25-v7-dashboard-redesign';
+const MYLIFE_BUILD='2026-12-27-v7-gym-catalog';
 async function mylifeCheckUpdate(){
   if(document.visibilityState!=='visible'||activeWorkout||!authenticated||!ready)return;
   try{
