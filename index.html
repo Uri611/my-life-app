@@ -309,6 +309,126 @@ details[open]>summary .modern-chevron{transform:rotate(90deg)}
 .picker-create form{padding:10px;border:1px solid var(--line);border-radius:11px;background:#101a2b}
 .picker-create form .field{margin-bottom:8px}
 .picker-list{flex-shrink:1;min-height:70px}
+/* Vida: controls tàctils i llistes de lectura ràpida. */
+nav#nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+.life-nav{margin:0 0 14px}
+.life-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;background:#111b2d;border:1px solid #2d4058;border-radius:13px}
+.life-tabs button{font-size:12px;padding:10px 2px;background:transparent;border:0;border-radius:9px;min-width:0;white-space:nowrap}
+.life-tabs button.primary{background:#245d86;color:#fff}
+.life-panel,.life-editor{min-width:0}
+.life-panel-head{align-items:center;margin-bottom:12px!important}
+.life-panel-head h2{font-size:19px;min-width:0;overflow-wrap:anywhere}
+.life-add{font-size:12px;padding:8px 10px;white-space:nowrap;flex-shrink:0;min-height:36px}
+.life-text-action{background:none;border:0;font-size:13px;color:var(--accent);padding:10px 0;text-align:left;white-space:normal}
+.life-panel-head>.life-text-action{padding:7px 0}
+.life-empty{font-size:13px;line-height:1.45;margin:10px 0;color:var(--muted)}
+.life-day-overview{padding:17px;background:linear-gradient(130deg,#1d3852,#14243a 75%);border-color:#3a5774}
+.life-date-label{font-size:12px;color:#afd3eb;margin:0 0 5px}
+.life-day-overview h2{font-size:25px;margin-bottom:16px;letter-spacing:-.4px}
+.life-day-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.life-day-metrics button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:space-between;gap:6px;min-width:0;padding:10px 7px;background:#193047;border:1px solid #36516c}
+.life-day-metrics strong{font-size:23px;font-variant-numeric:tabular-nums}
+.life-day-metrics small{font-size:11px;color:#bacce0;line-height:1.3}
+.life-day-overview>.modern-progress{margin-top:13px}
+.life-row-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.life-row-body strong{font-size:14px;line-height:1.35}
+.life-row-body small{display:block;color:var(--muted);font-size:11px;line-height:1.35}
+.life-agenda-row,.life-task-row{display:flex;align-items:center;gap:9px;min-width:0;padding:12px 0;border-bottom:1px solid #2a394f}
+.life-agenda-row:last-child,.life-task-row:last-child{border-bottom:0}
+.life-time{color:var(--accent);font-size:12px;font-weight:650;flex:0 0 54px;text-align:left;font-variant-numeric:tabular-nums}
+.life-start{padding:8px 6px;font-size:12px;min-height:36px;color:var(--accent);flex-shrink:0}
+.life-options{flex-shrink:0;position:relative;max-width:50%}
+.life-options summary{list-style:none;cursor:pointer;min-width:36px;min-height:34px;display:grid;place-items:center;padding:5px;border:1px solid #334760;border-radius:9px;background:#1f3046;font-weight:700;font-size:20px;line-height:1}
+.life-options summary::-webkit-details-marker{display:none}
+.life-options[open]{max-width:45%;width:112px}
+.life-options>div{display:grid;gap:5px;margin-top:5px}
+.life-options button{padding:7px 5px;font-size:11px;overflow-wrap:anywhere}
+.life-tick{width:37px;height:37px;flex:0 0 37px;padding:0;border-radius:12px;background:#111c2c;border:1px solid #4d6680;display:grid;place-items:center;font-size:20px;font-weight:700}
+.life-tick.checked{background:#224d41;color:#8ce4c2;border-color:#408c73}
+.life-finished .life-row-body strong{text-decoration:line-through;color:var(--muted)}
+.life-pill{display:inline-block;align-self:flex-start;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:650}
+.life-pill.late{color:#ffb4bc;background:#492c38}
+.life-pill.done{color:#9ce7c9;background:#21483e;flex-shrink:0}
+.life-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.life-weekday{color:var(--muted);font-size:11px;text-align:center;padding:4px 0}
+.life-calday{min-width:0;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:5px 0;border-radius:9px;font-size:13px;background:#1a293e;border-color:#2b3c53}
+.life-calday.selected{background:#244e6f;border-color:#72c8ff}
+.life-calday.is-today:not(.selected){border-color:#448c85}
+.life-calendar-dots{display:flex;gap:3px;min-height:5px}
+.life-calendar-dots i,.life-calendar-legend i{display:inline-block;width:5px;height:5px;border-radius:50%}
+.life-calendar-dots .plan,.life-calendar-legend .plan{background:#72c8ff}
+.life-calendar-dots .task,.life-calendar-legend .task{background:#e8bc78}
+.life-calendar-legend{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted);margin:10px 0 2px}
+.life-calendar-legend button{margin-left:auto;font-size:12px;padding:7px 10px}
+.life-panel .modern-month strong,.life-panel .modern-month>button:nth-child(2){min-width:0;display:block;text-align:center;font-size:14px}
+.life-filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:end}
+.life-filter-row .field{min-width:0}
+.life-filter-row select{font-size:13px;padding:10px 7px}
+.life-list-count{font-size:12px;color:var(--muted);margin:12px 0 0}
+.life-habit{border-bottom:1px solid #2a394f;padding:12px 0;min-width:0}
+.life-habit:last-child{border-bottom:0}
+.life-habit-main{display:flex;align-items:center;gap:9px}
+.life-habit-symbol{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;background:#223649;color:#aad5ef;border-radius:10px;font-size:21px}
+.life-habit-score{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px}
+.life-habit-score strong{font-size:22px;font-variant-numeric:tabular-nums}
+.life-habit-score small{font-size:12px;color:var(--muted);text-align:right}
+.life-progress{height:7px;min-width:0}
+.life-habit-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0 0}
+.life-habit-week>div{display:flex;flex-direction:column;align-items:center;gap:5px}
+.life-habit-week small{font-size:10px;color:var(--muted)}
+.life-week-dot{width:23px;height:23px;display:grid;place-items:center;border-radius:7px;background:#26344a;border:1px solid #34465d;font-size:12px;color:#c6d9eb}
+.life-week-dot.fet{background:#21493e;border-color:#3a8b71;color:#8ce4c2}
+.life-week-dot.justificat{background:#223347;color:#a6bdd1}
+.life-week-dot.parcial{background:#473e2b;color:#f6cb86;border-color:#7f633a}
+.life-week-dot.off{background:transparent;border-color:#26344a;opacity:.65}
+.life-quantity{margin:10px 0 0}
+.life-quantity-input{display:flex;align-items:center;gap:8px;margin-top:9px}
+.life-quantity-input input{flex:1;min-width:0;padding:9px;font-size:16px}
+.life-quantity-input button{font-size:12px;padding:9px;min-height:38px}
+.life-other-habits{margin:14px 0 0;border:1px solid #2d3f56;border-radius:11px;padding:10px}
+.life-other-habits summary{font-size:13px;cursor:pointer;color:var(--muted)}
+.life-other-habits .modern-line strong{overflow-wrap:anywhere;flex-shrink:1;min-width:0}
+.life-goal-overview{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;background:#1c3147;border:1px solid #36516c;border-radius:12px;padding:13px;margin:14px 0}
+.life-goal-overview>strong{font-size:24px}
+.life-goal-overview>span{font-size:12px;color:var(--muted)}
+.life-goal-overview>.modern-progress{width:100%;margin-top:6px}
+.life-goal{padding:13px 0;border-bottom:1px solid #2a394f}
+.life-goal:last-child{border-bottom:0}
+.life-goal-heading{min-width:0;overflow-wrap:anywhere}
+.life-goal-heading strong{font-size:15px;display:block}
+.life-goal-heading small{font-size:11px;display:block;color:var(--muted);margin-top:3px}
+.life-goal-amount{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin:11px 0 8px}
+.life-goal-amount>strong{font-size:21px;color:#e9f4ff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.life-goal-amount>small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.life-goal-percent{margin-left:auto;font-size:12px;color:var(--green);font-weight:650}
+.life-goal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.life-goal-foot>small{font-size:11px;color:var(--muted);min-width:0}
+.life-inline-actions{display:flex;gap:5px;align-items:flex-start}
+.life-inline-actions>button{padding:8px;font-size:12px}
+.life-goal-compact .life-goal-amount>strong{font-size:18px}
+.life-editor{scroll-margin-top:12px}
+.life-editor form{display:flex;flex-direction:column;gap:12px}
+.life-editor .modern-actions{margin-top:0}
+.life-editor .modern-actions>button{min-height:42px}
+.life-check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt)}
+.life-check input{width:18px;height:18px;margin:0;accent-color:var(--green)}
+.life-week-select{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
+.life-week-select label{position:relative;cursor:pointer}
+.life-week-select input{position:absolute;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.life-week-select span{display:grid;place-items:center;border:1px solid #33465e;border-radius:8px;min-height:36px;font-size:12px;background:#1a293e}
+.life-week-select input:checked+span{background:#245d86;border-color:var(--accent)}
+.life-week-select input:focus-visible+span{outline:2px solid var(--accent)}
+.life-optional{background:#152337;border:1px solid #2e4058;border-radius:11px;padding:10px}
+.life-optional summary{font-size:13px;color:var(--muted);cursor:pointer}
+.life-optional .field{margin-top:9px}
+.life-home-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 4px}
+.life-home-mini{display:flex;flex-direction:column;gap:5px;padding:10px;background:#1b2b42;border:1px solid #2c405b;border-radius:10px}
+.life-home-mini strong{font-size:20px}
+.life-home-mini small{font-size:11px;color:var(--muted)}
+.life-home-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.life-home-actions .life-add{margin:0!important}
+@media(max-width:355px){.life-tabs{gap:2px;padding:3px}.life-tabs button{font-size:11px;padding:9px 1px}.life-panel-head h2{font-size:17px}.life-day-metrics{gap:5px}.life-calendar{gap:3px}.life-time{flex-basis:45px}.life-agenda-row,.life-task-row{gap:6px}.life-row-body strong{font-size:13px}.life-tick,.life-habit-symbol{flex-basis:32px;width:32px;height:34px}.life-goal-amount>strong{font-size:19px}}
+
 </style></head><body class="locked"><header><h1>MY LIFE <span class="pill">V7</span></h1><div class="sub" id="syncstatus">Dades desades en aquest dispositiu</div><button type="button" id="privacyShortcut" class="privacy-shortcut">🔒 Privacitat</button></header><nav id="nav"></nav><main id="app"></main><script>
 'use strict';
 const KEY='mylife_v3',CLOUD_KEY='mylife_v3_cloud'; // Mateixa clau: conserva les dades V3
@@ -340,8 +460,8 @@ const field=(label,name,type='text',value='',extra='')=>`<div class="field"><lab
 const select=(label,name,opts,value='')=>`<div class="field"><label for="${name}">${label}</label><select id="${name}" name="${name}">${opts.map(x=>`<option value="${esc(x)}" ${x===value?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`;
 const val=name=>document.getElementById(name)?.value??'';
 const submit=fn=>{document.querySelector('form#entry')?.addEventListener('submit',e=>{e.preventDefault();fn();});};
-const navs=['Inici','Esport','Finances','Objectius','Vida'];const navIcons={'Inici':'⌂','Esport':'🏋️','Finances':'💳','Objectius':'🎯','Vida':'📅'};
-function render(){if(!authenticated||!ready){showGate();return;}document.body.classList.remove('locked');document.body.classList.toggle('v7-home',page==='Inici');document.getElementById('nav').innerHTML=navs.map(x=>`<button class="tab ${page===x?'active':''}" data-page="${x}"><span class="navicon">${navIcons[x]}</span><span>${x}</span></button>`).join('');document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;editing=null;interestEditing=null;financeView='menu';investmentView='menu';gymView='menu';cardioView='menu';render();});document.getElementById('privacyShortcut').onclick=()=>{page='Privacitat';editing=null;render();};({Inici:v7Home,Esport:sports,Finances:finances,Objectius:v7Goals,Vida:v7Life,Inversions:investments,Patrimoni:v7Wealth,Privacitat:privacy})[page]();if(['Finances','Inversions','Patrimoni'].includes(page))v7FinanceLinks();}
+const navs=['Inici','Esport','Finances','Vida'];const navIcons={'Inici':'⌂','Esport':'🏋️','Finances':'💳','Objectius':'🎯','Vida':'📅'};
+function render(){if(!authenticated||!ready){showGate();return;}document.body.classList.remove('locked');document.body.classList.toggle('v7-home',page==='Inici');document.getElementById('nav').innerHTML=navs.map(x=>`<button class="tab ${page===x?'active':''}" data-page="${x}"><span class="navicon">${navIcons[x]}</span><span>${x}</span></button>`).join('');document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;editing=null;interestEditing=null;financeView='menu';investmentView='menu';gymView='menu';cardioView='menu';lifeEditor=null;if(page==='Vida'){lifeView='today';lifeDay=today();lifeMonth=lifeDay.slice(0,7);lifeHabitDay=today();}render();});document.getElementById('privacyShortcut').onclick=()=>{page='Privacitat';editing=null;render();};({Inici:v7Home,Esport:sports,Finances:finances,Objectius:v7Goals,Vida:v7Life,Inversions:investments,Patrimoni:v7Wealth,Privacitat:privacy})[page]();if(['Finances','Inversions','Patrimoni'].includes(page))v7FinanceLinks();}
 function home(){let km=db.bike.reduce((s,x)=>s+n(x.km),0),run=db.running.reduce((s,x)=>s+n(x.km),0),balance=db.money.reduce((s,x)=>s+(x.type==='Ingrés'?1:-1)*n(x.amount),0);el().innerHTML=`<div class="card"><h2>El teu resum</h2><div class="stats"><div class="stat"><small>Gimnàs · sessions</small><strong>${db.workouts.length}</strong></div><div class="stat"><small>Bici · km</small><strong>${fmt(km,1)}</strong></div><div class="stat"><small>Running · km</small><strong>${fmt(run,1)}</strong></div><div class="stat"><small>Saldo registrat</small><strong>${money(balance)}</strong></div></div></div><div class="card"><h2>MY LIFE V6</h2><p>Registra entrenaments, sortides, finances i inversions. Pots exportar les dades a Privacitat.</p></div>`;}
 function sports(){el().innerHTML=`<div class="sectiontabs">${['Gimnàs','Bici','Running','Calendari'].map(s=>`<button class="${sport===s?'primary':''}" data-sport="${s}">${s}</button>`).join('')}</div><div id="sportbody"></div>`;document.querySelectorAll('[data-sport]').forEach(b=>b.onclick=()=>{sport=b.dataset.sport;editing=null;gymView='menu';cardioView='menu';sports();});if(sport==='Gimnàs')gym();else if(sport==='Calendari')sportCalendar();else cardio(sport==='Bici'?'bike':'running');}
 function cardio(kind){const bike=kind==='bike',title=bike?'Bici':'Running',a=db[kind],edit=a.find(x=>x.id===editing),km=a.reduce((s,x)=>s+n(x.km),0),seconds=a.reduce((s,x)=>s+n(x.seconds||n(x.hours)*3600+n(x.minutes)*60),0),speed=seconds?km/(seconds/3600):0;
@@ -1144,9 +1264,9 @@ function privacy(){el().innerHTML=`<div class="card"><h2>Privacitat i sincronitz
 
 /* MY LIFE V7 - entorn local de proves, aïllat de Supabase */
 const V7_KEY='mylife_v7_prod';
-const v7defaults=()=>({plans:[],tasks:[],habits:[],habitLog:[],goals:[],weights:[],bankChecks:[],wealthSnapshots:[],settings:{homeOrder:['sport','economic','plans','habits','goals'],homeOpen:['sport','economic','habits'],bankOpening:null}});
+const v7defaults=()=>({plans:[],tasks:[],habits:[],habitLog:[],goals:[],weights:[],bankChecks:[],wealthSnapshots:[],settings:{homeOrder:['sport','economic','plans','habits','goals'],homeOpen:['sport','economic','plans','habits'],bankOpening:null}});
 function v7init(){let v=v7defaults();try{v={...v,...JSON.parse(localStorage.getItem(V7_KEY)||'{}')};}catch(e){}for(let k of ['plans','tasks','habits','habitLog','goals','weights','bankChecks','wealthSnapshots'])if(!Array.isArray(v[k]))v[k]=[];v.settings={...v7defaults().settings,...v.settings};return v;}
-let v7=v7defaults(),lifeView='menu',lifeMonth=today().slice(0,7),lifeDay=today(),v7Edit=null;
+let v7=v7defaults(),lifeView='today',lifeMonth=today().slice(0,7),lifeDay=today(),v7Edit=null;
 function v7Save(){if(!authenticated||!ready)return;db.v7=v7;save();}
 function v7Load(){v7={...v7defaults(),...(db.v7||{})};for(const k of ['plans','tasks','habits','habitLog','goals','weights','bankChecks','wealthSnapshots'])if(!Array.isArray(v7[k]))v7[k]=[];v7.settings={...v7defaults().settings,...(v7.settings||{})};}
 function v7Go(p){page=p;render();}
@@ -1159,16 +1279,217 @@ function v7HabitScheduled(h,date){return !h.start||date>=h.start ? (h.frequency=
 function v7HabitLog(h,date){return v7.habitLog.find(x=>x.habitId===h.id&&x.date===date);}
 function v7HabitStatus(h,date){let x=v7HabitLog(h,date);return x?.status||'pendent';}
 function v7SetHabit(h,date,status,value){v7.habitLog=v7.habitLog.filter(x=>!(x.habitId===h.id&&x.date===date));if(status!=='pendent')v7.habitLog.push({id:id(),habitId:h.id,date,status,value:n(value)});v7Save();render();}
-function v7GoalValue(g){if(g.mode!=='gym')return n(g.value);return db.workouts.filter(w=>(w.date||'').slice(0,4)===String(g.year)&&Array.isArray(w.exercises)&&w.exercises.some(e=>(e.sets||[]).some(t=>t.done))).length;}
-function v7Goals(){let year=2027;let list=[{id:'gym2027',name:'Entrenaments de gimnàs',mode:'gym',year:2027,target:200},...v7.goals];el().innerHTML='<div class="card"><h2>🎯 Objectius anuals</h2><p>Els objectius automàtics compten sessions guardades amb sèries completades.</p>'+list.map(g=>{let v=v7GoalValue(g),pct=Math.min(100,100*v/Math.max(1,n(g.target)));return '<div class="exercise"><strong>'+esc(g.name)+'</strong> · '+esc(g.year)+'<p>'+v+' / '+esc(g.target)+' ('+fmt(pct,1)+'%) · Resten '+Math.max(0,n(g.target)-v)+'</p><div class="v7bar"><span style="width:'+pct+'%"></span></div>'+(g.id!=='gym2027'?'<button data-goaldel="'+g.id+'" class="danger">Eliminar</button>':'')+'</div>';}).join('')+'</div><div class="card"><h3>Nou objectiu manual</h3><form id="v7goal"><div class="grid">'+field('Nom','gname','text','','required')+field('Any','gyear','number','2027','required')+field('Objectiu numèric','gtarget','number','','min="1" required')+field('Progrés actual','gvalue','number','0','min="0"')+'</div><button class="primary">Afegir objectiu</button></form></div>';document.getElementById('v7goal').onsubmit=e=>{e.preventDefault();v7.goals.push({id:id(),name:val('gname'),year:n(val('gyear')),target:n(val('gtarget')),value:n(val('gvalue')),mode:'manual'});v7Save();v7Goals();};document.querySelectorAll('[data-goaldel]').forEach(b=>b.onclick=()=>{if(confirm('Eliminar objectiu?')){v7.goals=v7.goals.filter(g=>g.id!==b.dataset.goaldel);v7Save();v7Goals();}});}
+/* Vida: agenda, tasques, hàbits i objectius en un sol espai. */
+const lifeTabs=[['today','Avui'],['calendar','Agenda'],['tasks','Tasques'],['habits','Hàbits'],['goals','Objectius']];
+const lifeCategories=['Personal','Feina','Esport','Oci','Altres'];
+const lifeWeek=['Dl','Dt','Dc','Dj','Dv','Ds','Dg'];
+const lifeGoalTypes=[['manual','Manual'],['gym','Sessions de gimnàs'],['bike','Km de bicicleta'],['running','Km de running'],['savings','Estalvi net (€)'],['habit','Dies d’un hàbit completat']];
+let lifeEditor=null,lifeHabitDay=today(),lifeTaskFilter='Pendents',lifeTaskCategory='Totes',lifeGoalYear=String(Math.max(2027,Number(today().slice(0,4)))),lifeGoalFilter='Tots';
+const lifeDate=d=>capitalize(new Date(d+'T12:00:00').toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'}));
+const lifeOffset=(date,delta)=>{let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+delta);return d.toLocaleDateString('en-CA');};
+const lifeNum=x=>n(x).toLocaleString('ca-ES',{maximumFractionDigits:2});
+const lifeCheck=(id,label,checked=false)=>'<label class="life-check"><input type="checkbox" id="'+id+'" '+(checked?'checked':'')+'><span>'+esc(label)+'</span></label>';
+const lifeDays=(name,selected=[])=>'<div class="life-week-select">'+lifeWeek.map((day,i)=>'<label><input type="checkbox" name="'+name+'" value="'+i+'" '+(selected.includes(i)?'checked':'')+'><span>'+day+'</span></label>').join('')+'</div>';
+const lifeSelectedDays=name=>[...document.querySelectorAll('[name="'+name+'"]:checked')].map(e=>Number(e.value));
+const lifeAction=(view,label)=>'<button type="button" class="life-text-action" data-life-jump="'+view+'">'+esc(label)+' ›</button>';
+const lifeAdd=(kind,label)=>'<button type="button" class="primary life-add" data-life-new="'+kind+'">+ '+esc(label)+'</button>';
+const lifeEmpty=txt=>'<p class="life-empty">'+esc(txt)+'</p>';
+const lifeProgress=(value,target)=>'<div class="modern-progress life-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(Math.max(0,Math.min(100,target>0?value/target*100:0)))+'"><span style="width:'+Math.max(0,Math.min(100,target>0?value/target*100:0))+'%"></span></div>';
+const lifePanel=(title,action,body)=>'<section class="card modern-card life-panel"><div class="modern-head life-panel-head"><h2>'+esc(title)+'</h2>'+(action||'')+'</div>'+body+'</section>';
+const lifeHabitAvailable=(h,d)=>!h.archivedAt||d<h.archivedAt;
+const lifeScheduledHabits=d=>v7.habits.filter(h=>lifeHabitAvailable(h,d)&&v7HabitScheduled(h,d));
+const lifeHabitStatus=(h,d)=>v7HabitLog(h,d)?.status||'pendent';
+const lifeHabitValue=(h,d)=>n(v7HabitLog(h,d)?.value);
+const lifeHabitCounts=(d)=>{let a=lifeScheduledHabits(d);return {total:a.length,done:a.filter(h=>lifeHabitStatus(h,d)==='fet').length,rest:a.filter(h=>lifeHabitStatus(h,d)==='justificat').length};};
+const lifePlanSort=(a,b)=>String(a.time||'99:99').localeCompare(String(b.time||'99:99'))||a.name.localeCompare(b.name,'ca');
+const lifeTaskSort=(a,b)=>Number(!!a.done)-Number(!!b.done)||String(a.date||'9999').localeCompare(String(b.date||'9999'))||({Alta:0,Mitjana:1,Baixa:2,Cap:3}[a.priority]??3)-({Alta:0,Mitjana:1,Baixa:2,Cap:3}[b.priority]??3);
+const lifeTodayTasks=d=>v7.tasks.filter(t=>(!t.done&&(!t.date||t.date<=d))||(t.done&&t.completedAt===d)).slice().sort(lifeTaskSort);
+const lifeGoalList=()=>[{id:'gym2027',name:'Entrenaments de gimnàs',mode:'gym',year:2027,target:200,unit:'sessions',fixed:true},...v7.goals.filter(x=>x.id!=='gym2027')];
+function v7GoalValue(g){
+ const y=String(g.year),inYear=x=>String(x.date||'').slice(0,4)===y;
+ if(g.mode==='gym')return db.workouts.filter(w=>inYear(w)&&Array.isArray(w.exercises)&&w.exercises.some(e=>(e.sets||[]).some(t=>t.done))).length;
+ if(g.mode==='bike'||g.mode==='running')return db[g.mode].filter(inYear).reduce((sum,x)=>sum+n(x.km),0);
+ if(g.mode==='savings')return financeTotals(y).saved;
+ if(g.mode==='habit')return new Set(v7.habitLog.filter(x=>x.habitId===g.habitId&&inYear(x)&&x.status==='fet').map(x=>x.date)).size;
+ return n(g.value);
+}
+const lifeGoalUnit=g=>g.mode==='gym'?'sessions':g.mode==='bike'||g.mode==='running'?'km':g.mode==='savings'?'€':g.mode==='habit'?'dies':g.unit||'';
+function lifeGoalNumber(g,x){return g.mode==='savings'?money(x):lifeNum(x)+(lifeGoalUnit(g)?' '+lifeGoalUnit(g):'');}
+function lifeGoalName(g){return g.mode==='habit'?(v7.habits.find(h=>h.id===g.habitId)?.name||'Hàbit'):(lifeGoalTypes.find(x=>x[0]===g.mode)?.[1]||'Manual');}
+function lifeGoalCard(g,compact=false){
+ const hide=compact&&(g.mode==='savings'||String(g.unit||'').trim()==='€')&&v7.settings.homeHideMoney,v=v7GoalValue(g),target=n(g.target),pct=target>0?v/target*100:0;
+ const completed=target>0&&v>=target;
+ return '<div class="life-goal '+(compact?'life-goal-compact':'')+'"><div class="modern-head"><div class="life-goal-heading"><strong>'+esc(g.name)+'</strong><small>'+esc(String(g.year))+' · '+esc(g.mode==='manual'?'Manual':lifeGoalName(g)+' · Automàtic')+'</small></div>'+(!compact&&completed?'<span class="life-pill done">Assolit</span>':'')+'</div><div class="life-goal-amount"><strong>'+ (hide?'••••':esc(lifeGoalNumber(g,v)))+'</strong><small>/ '+(hide?'••••':esc(lifeGoalNumber(g,target)))+'</small>'+(!hide?'<span class="life-goal-percent">'+lifeNum(Math.max(0,pct))+'%</span>':'')+'</div>'+(hide?'':lifeProgress(v,target))+(!compact?'<div class="life-goal-foot"><small>'+ (completed?'Objectiu assolit':esc('Resten '+lifeGoalNumber(g,Math.max(0,target-v))))+'</small>'+(!g.fixed?'<div class="life-inline-actions">'+(g.mode==='manual'?'<button type="button" data-life-goal-progress="'+esc(g.id)+'">Actualitzar</button>':'')+'<details class="life-options"><summary aria-label="Opcions de l’objectiu">⋯</summary><div><button data-life-edit="goal" data-life-id="'+esc(g.id)+'">Editar</button><button class="danger" data-life-goal-delete="'+esc(g.id)+'">Eliminar</button></div></details></div>':'')+'</div>':'')+'</div>';
+}
+function lifeAgendaRows(rows,d,compact=false){
+ return rows.slice().sort(lifePlanSort).map(p=>'<div class="life-agenda-row"><span class="life-time">'+esc(p.time||'Tot el dia')+'</span><div class="life-row-body"><strong>'+esc(p.name)+'</strong><small>'+esc([p.category||'Personal',p.place,p.repeat?'Setmanal':null].filter(Boolean).join(' · '))+'</small>'+(!compact&&p.notes?'<small>'+esc(p.notes)+'</small>':'')+'</div>'+(p.routineId&&db.routines.some(r=>r.id===p.routineId)?'<button class="life-start" data-life-routine="'+esc(p.routineId)+'">▶ Rutina</button>':'')+(!compact?'<details class="life-options"><summary aria-label="Opcions del pla">⋯</summary><div><button data-life-edit="plan" data-life-id="'+esc(p.id)+'" data-life-date="'+esc(d)+'">Editar'+(p.repeat?' sèrie':'')+'</button>'+(p.repeat?'<button data-life-plan-skip="'+esc(p.id)+'" data-life-date="'+esc(d)+'">Eliminar només aquest dia</button>':'')+'<button class="danger" data-life-plan-delete="'+esc(p.id)+'">Eliminar'+(p.repeat?' sèrie':'')+'</button></div></details>':'')+'</div>').join('')||lifeEmpty('No hi ha plans per a aquest dia.');
+}
+function lifeTaskRows(rows,compact=false){
+ return rows.map(t=>'<div class="life-task-row '+(t.done?'life-finished':'')+'"><button class="life-tick '+(t.done?'checked':'')+'" type="button" data-life-task-toggle="'+esc(t.id)+'" aria-label="'+(t.done?'Desmarcar':'Completar')+' '+esc(t.name)+'" aria-pressed="'+!!t.done+'">'+(t.done?'✓':'')+'</button><div class="life-row-body"><strong>'+esc(t.name)+'</strong><small>'+esc([t.category||'Personal',t.date?modernDate(t.date):'Sense data',t.priority&&t.priority!=='Cap'?'Prioritat '+t.priority.toLowerCase():null].filter(Boolean).join(' · '))+'</small>'+(!t.done&&t.date&&t.date<today()?'<span class="life-pill late">Endarrerida</span>':'')+(!compact&&t.notes?'<small>'+esc(t.notes)+'</small>':'')+'</div>'+(!compact?'<details class="life-options"><summary aria-label="Opcions de la tasca">⋯</summary><div><button data-life-edit="task" data-life-id="'+esc(t.id)+'">Editar</button><button class="danger" data-life-task-delete="'+esc(t.id)+'">Eliminar</button></div></details>':'')+'</div>').join('')||lifeEmpty('No hi ha tasques en aquesta llista.');
+}
+function lifeHabitWeek(h,d){
+ return '<div class="life-habit-week" aria-label="Últims set dies">'+Array.from({length:7},(_,i)=>{const date=lifeOffset(d,i-6),scheduled=lifeHabitAvailable(h,date)&&v7HabitScheduled(h,date),status=scheduled?lifeHabitStatus(h,date):'off',day=lifeWeek[(new Date(date+'T12:00:00').getDay()+6)%7];return '<div><small>'+day+'</small><span class="life-week-dot '+esc(status)+'" title="'+esc(modernDate(date)+' · '+(status==='fet'?'Fet':status==='justificat'?'Descans':status==='parcial'?'Parcial':status==='off'?'No programat':'Pendent'))+'">'+(status==='fet'?'✓':status==='justificat'?'–':status==='parcial'?'•':'')+'</span></div>';}).join('')+'</div>';
+}
+function lifeHabitRows(rows,d,compact=false){
+ return rows.map(h=>{
+  const log=v7HabitLog(h,d),status=lifeHabitStatus(h,d),quantity=h.type==='quantity',target=n(h.target)||1;
+  return '<div class="life-habit '+(compact?'life-habit-compact':'')+'"><div class="life-habit-main">'+(!quantity?'<button type="button" class="life-tick '+(status==='fet'?'checked':'')+'" data-life-habit-toggle="'+esc(h.id)+'" data-life-date="'+esc(d)+'" aria-label="'+(status==='fet'?'Desmarcar':'Completar')+' '+esc(h.name)+'" aria-pressed="'+(status==='fet')+'">'+(status==='fet'?'✓':'')+'</button>':'<span class="life-habit-symbol">#</span>')+'<div class="life-row-body"><strong>'+esc(h.name)+'</strong><small>'+ (status==='justificat'?'Descans justificat':quantity?esc(lifeNum(lifeHabitValue(h,d))+' / '+lifeNum(target)+' '+(h.unit||'')):status==='fet'?'Fet':'Pendent')+'</small></div>'+(!compact?'<details class="life-options"><summary aria-label="Opcions de l’hàbit">⋯</summary><div><button data-life-habit-rest="'+esc(h.id)+'" data-life-date="'+esc(d)+'">Descans justificat</button><button data-life-habit-clear="'+esc(h.id)+'" data-life-date="'+esc(d)+'">Desfer registre</button><button data-life-edit="habit" data-life-id="'+esc(h.id)+'">Editar</button><button data-life-habit-archive="'+esc(h.id)+'">Arxivar</button><button class="danger" data-life-habit-delete="'+esc(h.id)+'">Eliminar hàbit i historial</button></div></details>':'')+'</div>'+(quantity&&status!=='justificat'?'<div class="life-quantity">'+lifeProgress(lifeHabitValue(h,d),target)+'<div class="life-quantity-input"><input type="number" min="0" step="any" inputmode="decimal" aria-label="Quantitat de '+esc(h.name)+'" data-life-quantity="'+esc(h.id)+'" value="'+(log?esc(n(log.value)):'')+'" placeholder="'+esc(lifeNum(target)+' '+(h.unit||''))+'"><button data-life-quantity-save="'+esc(h.id)+'" data-life-date="'+esc(d)+'">Desar</button></div></div>':'')+(!compact?lifeHabitWeek(h,d):'')+'</div>';
+ }).join('')||lifeEmpty('No hi ha hàbits programats per a aquest dia.');
+}
+function lifeDayMarkup(d){
+ const plans=v7Occurrences(d),tasks=lifeTodayTasks(d),habits=lifeScheduledHabits(d),stats=lifeHabitCounts(d),pending=tasks.filter(t=>!t.done).length;
+ return '<div class="card life-day-overview"><div class="life-date-label">'+esc(lifeDate(d))+'</div><h2>El teu dia</h2><div class="life-day-metrics"><button data-life-jump="calendar"><strong>'+plans.length+'</strong><small>Plans</small></button><button data-life-jump="tasks"><strong>'+pending+'</strong><small>Tasques pendents</small></button><button data-life-jump="habits"><strong>'+stats.done+'/'+Math.max(0,stats.total-stats.rest)+'</strong><small>Hàbits fets</small></button></div>'+ (stats.total?lifeProgress(stats.done,Math.max(0,stats.total-stats.rest)):'')+'</div>'+lifePanel('Agenda d’avui',lifeAdd('plan','Pla'),lifeAgendaRows(plans,d,true)+lifeAction('calendar','Veure agenda'))+lifePanel('Tasques',lifeAdd('task','Tasca'),lifeTaskRows(tasks,true)+lifeAction('tasks','Veure totes les tasques'))+lifePanel('Hàbits d’avui',lifeAdd('habit','Hàbit'),lifeHabitRows(habits,d,true)+lifeAction('habits','Veure seguiment'))+lifePanel('Objectius anuals',lifeAction('goals','Veure tots'),lifeGoalList().filter(g=>Number(g.year)===Math.max(2027,Number(d.slice(0,4)))).slice(0,3).map(g=>lifeGoalCard(g,true)).join('')||lifeEmpty('Crea un objectiu per començar.'));
+}
+function lifeCalendarMarkup(){
+ const first=new Date(lifeMonth+'-01T12:00:00'),days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate(),offset=(first.getDay()+6)%7;
+ const cells=Array.from({length:offset},()=>'<div></div>').concat(Array.from({length:days},(_,i)=>{
+ const d=lifeMonth+'-'+String(i+1).padStart(2,'0'),plans=v7Occurrences(d).length,tasks=v7.tasks.filter(t=>t.date===d&&!t.done).length;
+ return '<button class="life-calday '+(lifeDay===d?'selected':'')+' '+(today()===d?'is-today':'')+'" data-life-cal-day="'+d+'" aria-label="'+esc(modernDate(d)+', '+plans+' plans, '+tasks+' tasques pendents')+'"><strong>'+(i+1)+'</strong><span class="life-calendar-dots">'+(plans?'<i class="plan"></i>':'')+(tasks?'<i class="task"></i>':'')+'</span></button>';
+ }));
+ return lifePanel('Agenda',lifeAdd('plan','Pla'),'<div class="modern-month"><button data-life-month="-1" aria-label="Mes anterior">‹</button><strong>'+esc(capitalize(modernMonth(lifeMonth)))+'</strong><button data-life-month="1" aria-label="Mes següent">›</button></div><div class="life-calendar">'+lifeWeek.map(x=>'<span class="life-weekday">'+x+'</span>').join('')+cells.join('')+'</div><div class="life-calendar-legend"><span><i class="plan"></i> Plans</span><span><i class="task"></i> Tasques</span><button data-life-cal-today>Avui</button></div>')+lifePanel(lifeDate(lifeDay),lifeAdd('plan','Pla'),lifeAgendaRows(v7Occurrences(lifeDay),lifeDay)+ '<h3 class="modern-section-title">Tasques del dia</h3>'+lifeTaskRows(v7.tasks.filter(t=>t.date===lifeDay).slice().sort(lifeTaskSort))+lifeAdd('task','Tasca'));
+}
+function lifeTasksMarkup(){
+ const rows=v7.tasks.filter(t=>(lifeTaskCategory==='Totes'||t.category===lifeTaskCategory)&&(lifeTaskFilter==='Totes'||(lifeTaskFilter==='Pendents'?!t.done:lifeTaskFilter==='Endarrerides'?!t.done&&!!t.date&&t.date<today():!!t.done))).slice().sort(lifeTaskSort);
+ const cats=[...new Set([...lifeCategories,...v7.tasks.map(t=>t.category).filter(Boolean)])];
+ return lifePanel('Tasques',lifeAdd('task','Tasca'),'<div class="life-filter-row">'+choiceMarkup('Estat','lifeTaskFilter',['Pendents','Endarrerides','Completades','Totes'].map(x=>[x,x]),lifeTaskFilter)+select('Categoria','lifeTaskCategory',['Totes',...cats],lifeTaskCategory)+'</div><p class="life-list-count">'+rows.length+' '+(rows.length===1?'tasca':'tasques')+'</p>'+lifeTaskRows(rows));
+}
+function lifeHabitsMarkup(){
+ const d=lifeHabitDay,stats=lifeHabitCounts(d),habits=lifeScheduledHabits(d),notScheduled=v7.habits.filter(h=>lifeHabitAvailable(h,d)&&!habits.includes(h)),archived=v7.habits.filter(h=>h.archivedAt);
+ return lifePanel('Hàbits',lifeAdd('habit','Hàbit'),'<div class="modern-month life-habit-date"><button data-life-habit-day="-1" aria-label="Dia anterior">‹</button><button data-life-habit-today>'+esc(d===today()?'Avui':lifeDate(d))+'</button><button data-life-habit-day="1" aria-label="Dia següent" '+(d>=today()?'disabled':'')+'>›</button></div><div class="life-habit-score"><strong>'+stats.done+' de '+Math.max(0,stats.total-stats.rest)+'</strong><small>hàbits completats'+(stats.rest?' · '+stats.rest+' descans':'')+'</small></div>'+lifeProgress(stats.done,stats.total-stats.rest)+lifeHabitRows(habits,d)+ (notScheduled.length?'<details class="life-other-habits"><summary>No programats aquest dia ('+notScheduled.length+')</summary>'+notScheduled.map(h=>'<div class="modern-line"><strong>'+esc(h.name)+'</strong><button data-life-edit="habit" data-life-id="'+esc(h.id)+'">Editar</button></div>').join('')+'</details>':'')+(archived.length?'<details class="life-other-habits"><summary>Arxivats ('+archived.length+')</summary>'+archived.map(h=>'<div class="modern-line"><span>'+esc(h.name)+'</span><button data-life-habit-restore="'+esc(h.id)+'">Reactivar</button></div>').join('')+'</details>':''));
+}
+function lifeGoalsMarkup(){
+ const all=lifeGoalList(),years=[...new Set([String(Math.max(2027,Number(today().slice(0,4)))),String(today().slice(0,4)),...all.map(g=>String(g.year))])].sort().reverse();
+ if(!years.includes(lifeGoalYear))lifeGoalYear=years[0];
+ const goals=all.filter(g=>String(g.year)===lifeGoalYear),finished=goals.filter(g=>n(g.target)>0&&v7GoalValue(g)>=n(g.target)).length,rows=goals.filter(g=>lifeGoalFilter==='Tots'||(lifeGoalFilter==='Assolits')===(v7GoalValue(g)>=n(g.target)));
+ return lifePanel('Objectius anuals',lifeAdd('goal','Objectiu'),'<div class="life-filter-row">'+choiceMarkup('Any','lifeGoalYear',years.map(y=>[y,y]),lifeGoalYear)+select('Mostra','lifeGoalFilter',['Tots','En curs','Assolits'],lifeGoalFilter)+'</div><div class="life-goal-overview"><strong>'+finished+' / '+goals.length+'</strong><span>objectius assolits</span>'+lifeProgress(finished,goals.length)+'</div>'+rows.map(g=>lifeGoalCard(g)).join('')+(!rows.length?lifeEmpty('No hi ha objectius en aquest filtre. Afegeix-ne un.'):'' ));
+}
+const lifeEditorView={plan:'calendar',task:'tasks',habit:'habits',goal:'goals',progress:'goals'};
+function lifeOpen(view,editor=null){
+ page='Vida';lifeView=view==='menu'?'today':view;lifeEditor=editor;
+ if(view==='calendar'&&!editor){lifeDay=today();lifeMonth=lifeDay.slice(0,7);}
+ if(view==='habits'&&!editor)lifeHabitDay=today();
+ if(view==='goals'&&!editor)lifeGoalYear=String(Math.max(2027,Number(today().slice(0,4))));
+ render();
+}
+function lifeStartEditor(type,recordId=null,date=null,fromHome=false){
+ const origin=page==='Inici'?'today':lifeView,editor={type,id:recordId,date:date||(origin==='calendar'?lifeDay:today()),origin};
+ if(fromHome||page==='Inici'){lifeOpen(lifeEditorView[type],editor);return;}
+ lifeEditor=editor;v7Life();document.getElementById('lifeEditor')?.scrollIntoView?.({behavior:'smooth',block:'start'});
+}
+function lifeFindEditor(){
+ if(!lifeEditor)return null;const arr={plan:v7.plans,task:v7.tasks,habit:v7.habits,goal:v7.goals,progress:v7.goals}[lifeEditor.type];return arr?.find(x=>x.id===lifeEditor.id)||null;
+}
+function lifeEditorMarkup(){
+ if(!lifeEditor)return '';
+ const {type,date}=lifeEditor,r=lifeFindEditor(),title={plan:'pla',task:'tasca',habit:'hàbit',goal:'objectiu',progress:'progrés'}[type];
+ let form='';
+ if(type==='plan'){
+  const cats=[...new Set([...lifeCategories,r?.category].filter(Boolean))],routines=[['','Cap'],...db.routines.map(x=>[x.id,x.name])];if(r?.routineId&&!db.routines.some(x=>x.id===r.routineId))routines.push([r.routineId,'Rutina no disponible']);
+  form=field('Nom','lpName','text',r?.name||'','required placeholder="Ex. Gimnàs, sopar…"')+'<div class="life-filter-row">'+field('Data','lpDate','date',r?.date||date,'required')+field('Hora (opcional)','lpTime','time',r?.time||'')+'</div>'+select('Categoria','lpCategory',cats,r?.category||'Personal')+choiceMarkup('Rutina vinculada (opcional)','lpRoutine',routines,r?.routineId||'')+lifeCheck('lpRepeat','Repetir setmanalment',!!r?.repeat)+'<div id="lpRepeatOptions" class="'+(r?.repeat?'':'hide')+'"><span class="sub">Dies de la setmana</span>'+lifeDays('lpDays',r?.days||[])+field('Repetir fins al (opcional)','lpUntil','date',r?.until||'')+'</div><details class="life-optional" '+(r?.place||r?.notes?'open':'')+'><summary>Lloc i notes</summary>'+field('Lloc','lpPlace','text',r?.place||'')+field('Notes','lpNotes','text',r?.notes||'')+'</details>';
+ }else if(type==='task'){
+  form=field('Nom','ltName','text',r?.name||'','required placeholder="Què has de fer?"')+field('Data límit (opcional)','ltDate','date',r?.date??(lifeEditor.origin==='calendar'?date:''))+ '<div class="life-filter-row">'+select('Categoria','ltCategory',[...new Set([...lifeCategories,r?.category].filter(Boolean))],r?.category||'Personal')+select('Prioritat','ltPriority',['Cap','Alta','Mitjana','Baixa'],r?.priority||'Cap')+'</div>'+field('Notes (opcional)','ltNotes','text',r?.notes||'');
+ }else if(type==='habit'){
+  form=field('Nom','lhName','text',r?.name||'','required placeholder="Ex. Llegir, estudiar…"')+choiceMarkup('Tipus','lhType',[['binary','Sí / No'],['quantity','Quantitat']],r?.type||'binary')+'<div id="lhQuantity" class="'+(r?.type==='quantity'?'':'hide')+'"><div class="life-filter-row">'+field('Objectiu diari','lhTarget','number',r?.target||1,'min="0.01" step="any"')+field('Unitat','lhUnit','text',r?.unit||'','placeholder="min, pàgines…"')+'</div></div>'+choiceMarkup('Freqüència','lhFrequency',[['daily','Cada dia'],['days','Dies seleccionats']],r?.frequency||'daily')+'<div id="lhDaysOptions" class="'+(r?.frequency==='days'?'':'hide')+'">'+lifeDays('lhDays',r?.days||[])+'</div>'+field('Data d’inici','lhStart','date',r?.start||today(),'required');
+ }else if(type==='goal'){
+  const activeHabitChoices=v7.habits.map(h=>[h.id,h.name]),mode=r?.mode||'manual';
+  form=field('Nom','lgName','text',r?.name||'','required placeholder="Què vols aconseguir?"')+choiceMarkup('Seguiment','lgMode',lifeGoalTypes,mode)+ '<div id="lgHabitChoice" class="'+(mode==='habit'?'':'hide')+'">'+choiceMarkup('Hàbit vinculat','lgHabit',[['','Selecciona un hàbit'],...activeHabitChoices],r?.habitId||'')+'</div><div class="life-filter-row">'+field('Any','lgYear','number',r?.year||lifeGoalYear,'required min="1900" max="2200" step="1"')+field('Objectiu numèric','lgTarget','number',r?.target||'','required min="0.01" step="any"')+'</div><div id="lgManual" class="'+(mode==='manual'?'':'hide')+'"><div class="life-filter-row">'+field('Unitat (opcional)','lgUnit','text',r?.unit||'','placeholder="llibres, projectes…"')+field('Progrés actual','lgValue','number',r?.value??0,'min="0" step="any"')+'</div></div><p class="sub" id="lgHelp">'+(mode==='manual'?'Actualitza el progrés quan avancis.':'El progrés es calcula a partir dels teus registres.')+'</p>';
+ }else if(type==='progress'&&r){
+  form='<p class="sub">'+esc(r.name)+' · '+esc(lifeGoalNumber(r,n(r.target)))+'</p>'+field('Progrés actual','lpProgress','number',n(r.value),'required min="0" step="any"')+'<div class="modern-actions"><button type="button" data-life-progress-delta="-1">−1</button><button type="button" data-life-progress-delta="1">+1</button></div>';
+ }
+ return '<section class="card modern-card life-editor" id="lifeEditor"><div class="modern-head"><h2>'+esc(type==='progress'?'Actualitzar progrés':r?'Editar '+title:(type==='task'?'Nova ':'Nou ')+title)+'</h2><button class="modern-icon-button" data-life-cancel aria-label="Tancar">×</button></div><form id="lifeEditorForm">'+form+'<div class="modern-actions"><button class="primary" type="submit">Desar</button><button type="button" data-life-cancel>Cancel·lar</button></div></form></section>';
+}
+function lifeStoreHabit(h,date,status,value){
+ if(!h||!date||date>today()||!v7HabitScheduled(h,date)||!lifeHabitAvailable(h,date))return false;
+ v7.habitLog=v7.habitLog.filter(x=>!(x.habitId===h.id&&x.date===date));
+ if(status!=='pendent')v7.habitLog.push({id:id(),habitId:h.id,date,status,value:n(value)});
+ v7Save();return true;
+}
+function bindLifeRows(root,rerender){
+ const each=(sel,fn)=>root.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+ const find=(arr,id)=>arr.find(x=>x.id===id);
+ const change=fn=>{fn();v7Save();rerender();};
+ each('[data-life-jump]',b=>lifeOpen(b.dataset.lifeJump));
+ each('[data-life-new]',b=>lifeStartEditor(b.dataset.lifeNew,null,null,page==='Inici'));
+ each('[data-life-edit]',b=>lifeStartEditor(b.dataset.lifeEdit,b.dataset.lifeId,b.dataset.lifeDate||null,page==='Inici'));
+ each('[data-life-routine]',b=>{if(db.routines.some(r=>r.id===b.dataset.lifeRoutine)){sport='Gimnàs';startWorkout(b.dataset.lifeRoutine);page='Esport';render();}});
+ each('[data-life-task-toggle]',b=>{let t=find(v7.tasks,b.dataset.lifeTaskToggle);if(t)change(()=>{t.done=!t.done;t.completedAt=t.done?today():null;});});
+ each('[data-life-task-delete]',b=>{if(confirm('Eliminar aquesta tasca?'))change(()=>{v7.tasks=v7.tasks.filter(t=>t.id!==b.dataset.lifeTaskDelete);});});
+ each('[data-life-plan-delete]',b=>{if(confirm('Eliminar aquest pla i totes les seves repeticions?'))change(()=>{v7.plans=v7.plans.filter(p=>p.id!==b.dataset.lifePlanDelete);});});
+ each('[data-life-plan-skip]',b=>{const p=find(v7.plans,b.dataset.lifePlanSkip);if(p&&confirm('Eliminar només aquesta ocurrència?'))change(()=>{p.excluded=[...new Set([...(p.excluded||[]),b.dataset.lifeDate])];});});
+ each('[data-life-habit-toggle]',b=>{const h=find(v7.habits,b.dataset.lifeHabitToggle),d=b.dataset.lifeDate;if(h&&lifeStoreHabit(h,d,lifeHabitStatus(h,d)==='fet'?'pendent':'fet',1))rerender();});
+ each('[data-life-quantity-save]',b=>{const h=find(v7.habits,b.dataset.lifeQuantitySave),inp=[...root.querySelectorAll('[data-life-quantity]')].find(x=>x.dataset.lifeQuantity===b.dataset.lifeQuantitySave),raw=inp?.value;if(!h||raw===''||raw==null||!Number.isFinite(Number(raw))||Number(raw)<0){alert('Introdueix una quantitat vàlida.');return;}const value=Number(raw);if(lifeStoreHabit(h,b.dataset.lifeDate,value>=n(h.target)?'fet':'parcial',value))rerender();});
+ each('[data-life-habit-rest]',b=>{if(lifeStoreHabit(find(v7.habits,b.dataset.lifeHabitRest),b.dataset.lifeDate,'justificat',0))rerender();});
+ each('[data-life-habit-clear]',b=>{if(lifeStoreHabit(find(v7.habits,b.dataset.lifeHabitClear),b.dataset.lifeDate,'pendent',0))rerender();});
+ each('[data-life-habit-archive]',b=>{const h=find(v7.habits,b.dataset.lifeHabitArchive);if(h&&confirm('Arxivar l’hàbit? Es conservarà l’historial.'))change(()=>{h.archivedAt=today();});});
+ each('[data-life-habit-restore]',b=>{const h=find(v7.habits,b.dataset.lifeHabitRestore);if(h)change(()=>{delete h.archivedAt;});});
+ each('[data-life-habit-delete]',b=>{const h=find(v7.habits,b.dataset.lifeHabitDelete);if(h){if(v7.goals.some(g=>g.mode==='habit'&&g.habitId===h.id)){alert('Aquest hàbit està vinculat a un objectiu. Arxiva’l per conservar-ne l’historial.');return;}if(confirm('Eliminar l’hàbit i tot el seu historial?'))change(()=>{v7.habits=v7.habits.filter(x=>x.id!==h.id);v7.habitLog=v7.habitLog.filter(x=>x.habitId!==h.id);});}});
+ each('[data-life-goal-progress]',b=>lifeStartEditor('progress',b.dataset.lifeGoalProgress));
+ each('[data-life-goal-delete]',b=>{if(confirm('Eliminar aquest objectiu? Els registres d’esport, finances i hàbits no es modificaran.'))change(()=>{v7.goals=v7.goals.filter(g=>g.id!==b.dataset.lifeGoalDelete);});});
+}
+function bindLifeEditor(root){
+ const form=root.querySelector('#lifeEditorForm');if(!lifeEditor||!form)return;
+ const type=lifeEditor.type,r=lifeFindEditor();
+ root.querySelectorAll('[data-life-cancel]').forEach(b=>b.onclick=()=>{lifeEditor=null;v7Life();});
+ const wire=(id,fn)=>{const node=root.querySelector('#'+id);if(node)node.onchange=fn;};
+ wire('lpRepeat',e=>root.querySelector('#lpRepeatOptions').classList.toggle('hide',!e.target.checked));
+ wire('lhType',e=>root.querySelector('#lhQuantity').classList.toggle('hide',e.target.value!=='quantity'));
+ wire('lhFrequency',e=>root.querySelector('#lhDaysOptions').classList.toggle('hide',e.target.value!=='days'));
+ wire('lgMode',e=>{root.querySelector('#lgManual').classList.toggle('hide',e.target.value!=='manual');root.querySelector('#lgHabitChoice').classList.toggle('hide',e.target.value!=='habit');root.querySelector('#lgHelp').textContent=e.target.value==='manual'?'Actualitza el progrés quan avancis.':'El progrés es calcula a partir dels teus registres.';});
+ root.querySelectorAll('[data-life-progress-delta]').forEach(b=>b.onclick=()=>{const input=root.querySelector('#lpProgress');input.value=Math.max(0,Math.round((n(input.value)+Number(b.dataset.lifeProgressDelta))*100)/100);});
+ form.onsubmit=e=>{
+  e.preventDefault();let data,arr;
+  if(type==='plan'){
+   const name=val('lpName').trim(),date=val('lpDate'),repeat=root.querySelector('#lpRepeat').checked,days=lifeSelectedDays('lpDays'),until=repeat?val('lpUntil'):'';
+   if(!name||!date||(repeat&&!days.length)||(until&&until<date)){alert('Comprova el nom, la data i els dies de repetició.');return;}
+   data={name,date,time:val('lpTime'),category:val('lpCategory'),routineId:val('lpRoutine')||null,place:val('lpPlace'),notes:val('lpNotes'),repeat,days:repeat?days:[],until};arr=v7.plans;lifeDay=date;lifeMonth=date.slice(0,7);
+  }else if(type==='task'){
+   const name=val('ltName').trim();if(!name)return;data={name,date:val('ltDate'),category:val('ltCategory'),priority:val('ltPriority'),notes:val('ltNotes')};arr=v7.tasks;if(!r)data.done=false;
+  }else if(type==='habit'){
+   const name=val('lhName').trim(),quantity=val('lhType')==='quantity',target=quantity?Number(val('lhTarget')):1,frequency=val('lhFrequency'),days=lifeSelectedDays('lhDays'),start=val('lhStart');
+   if(!name||!start||!Number.isFinite(target)||target<=0||(frequency==='days'&&!days.length)){alert('Comprova el nom, l’objectiu i els dies.');return;}
+   data={name,type:quantity?'quantity':'binary',target,unit:quantity?val('lhUnit').trim():'',frequency,days:frequency==='days'?days:[],start};arr=v7.habits;
+  }else if(type==='goal'){
+   const name=val('lgName').trim(),year=Number(val('lgYear')),target=Number(val('lgTarget')),mode=val('lgMode'),habitId=val('lgHabit'),value=mode==='manual'?Number(val('lgValue')||0):0;
+   if(!name||!Number.isInteger(year)||year<1900||year>2200||!Number.isFinite(target)||target<=0||!lifeGoalTypes.some(x=>x[0]===mode)||!Number.isFinite(value)||value<0||(mode==='habit'&&!v7.habits.some(h=>h.id===habitId))){alert('Comprova l’objectiu, l’any i el tipus de seguiment.');return;}
+   data={name,year,target,mode,value,unit:mode==='manual'?val('lgUnit').trim():'',habitId:mode==='habit'?habitId:null};arr=v7.goals;lifeGoalYear=String(year);lifeGoalFilter='Tots';
+  }else if(type==='progress'){
+   const value=Number(val('lpProgress'));if(!r||r.mode!=='manual'||!Number.isFinite(value)||value<0){alert('Introdueix un progrés vàlid.');return;}data={value};arr=v7.goals;
+  }
+  if(!arr)return;
+  if(r)Object.assign(r,data);else arr.push({id:id(),...data});
+  lifeEditor=null;v7Save();v7Life();
+ };
+}
+function v7Life(){
+ if(!lifeTabs.some(x=>x[0]===lifeView))lifeView='today';
+ const root=el(),body={today:()=>lifeDayMarkup(today()),calendar:lifeCalendarMarkup,tasks:lifeTasksMarkup,habits:lifeHabitsMarkup,goals:lifeGoalsMarkup}[lifeView];
+ root.innerHTML='<div class="life-nav"><div class="life-tabs" role="group" aria-label="Seccions de Vida">'+lifeTabs.map(([key,label])=>'<button data-life-tab="'+key+'" class="'+(key===lifeView?'primary':'')+'" aria-pressed="'+(key===lifeView)+'">'+label+'</button>').join('')+'</div></div>'+lifeEditorMarkup()+body();
+ root.querySelectorAll('[data-life-tab]').forEach(b=>b.onclick=()=>{lifeEditor=null;lifeView=b.dataset.lifeTab;v7Life();});
+ root.querySelectorAll('[data-life-month]').forEach(b=>b.onclick=()=>{lifeMonth=shiftLocalMonth(lifeMonth,Number(b.dataset.lifeMonth));lifeDay=lifeMonth+'-01';v7Life();});
+ root.querySelectorAll('[data-life-cal-day]').forEach(b=>b.onclick=()=>{lifeDay=b.dataset.lifeCalDay;v7Life();});
+ root.querySelector('[data-life-cal-today]')?.addEventListener('click',()=>{lifeDay=today();lifeMonth=lifeDay.slice(0,7);v7Life();});
+ root.querySelectorAll('[data-life-habit-day]').forEach(b=>b.onclick=()=>{lifeHabitDay=lifeOffset(lifeHabitDay,Number(b.dataset.lifeHabitDay));if(lifeHabitDay>today())lifeHabitDay=today();v7Life();});
+ root.querySelector('[data-life-habit-today]')?.addEventListener('click',()=>{lifeHabitDay=today();v7Life();});
+ for(const [id,set] of [['lifeTaskFilter',v=>lifeTaskFilter=v],['lifeTaskCategory',v=>lifeTaskCategory=v],['lifeGoalYear',v=>lifeGoalYear=v],['lifeGoalFilter',v=>lifeGoalFilter=v]]){const input=root.querySelector('#'+id);if(input)input.onchange=e=>{set(e.target.value);v7Life();};}
+ bindLifeRows(root,v7Life);bindLifeEditor(root);
+}
+function v7Goals(){lifeOpen('goals');}
+function v7HomePart(k){
+ const d=today();
+ if(k==='plans'){
+  const plans=v7Occurrences(d),tasks=lifeTodayTasks(d);
+  return '<div class="life-home-summary"><div class="life-home-mini"><strong>'+plans.length+'</strong><small>plans</small></div><div class="life-home-mini"><strong>'+tasks.filter(t=>!t.done).length+'</strong><small>tasques pendents</small></div></div>'+lifeAgendaRows(plans,d,true)+lifeTaskRows(tasks,true)+'<div class="life-home-actions">'+lifeAction('today','Planificar el dia')+lifeAdd('task','Tasca')+'</div>';
+ }
+ if(k==='habits'){
+  const stats=lifeHabitCounts(d);return '<div class="life-habit-score"><strong>'+stats.done+' / '+Math.max(0,stats.total-stats.rest)+'</strong><small>hàbits completats</small></div>'+lifeProgress(stats.done,stats.total-stats.rest)+lifeHabitRows(lifeScheduledHabits(d),d,true)+'<div class="life-home-actions">'+lifeAction('habits','Veure hàbits')+lifeAdd('habit','Hàbit')+'</div>';
+ }
+ if(k==='goals'){
+  const year=Math.max(2027,Number(d.slice(0,4))),goals=lifeGoalList().filter(g=>Number(g.year)===year);
+  return (goals.slice(0,3).map(g=>lifeGoalCard(g,true)).join('')||lifeEmpty('Encara no tens objectius per aquest any.'))+lifeAction('goals','Veure tots els objectius');
+ }
+ return '';
+}
 
-function v7HomePart(k){let d=today();if(k==='plans')return '<div>'+v7Occurrences(d).map(p=>'<p>'+esc(p.time||'')+' '+esc(p.name)+(p.routineId?'<button data-routinequick="'+p.id+'">Iniciar rutina</button>':'')+'</p>').join('')+v7Tasks(d).map(t=>'<label class="check"><input type="checkbox" data-taskquick="'+t.id+'">'+esc(t.name)+(t.date<d?' · Endarrerida':'')+'</label>').join('')+'</div><button onclick="v7Go(\'Vida\')">Veure planificació</button>';if(k==='habits')return v7.habits.filter(h=>v7HabitScheduled(h,d)).map(h=>'<div class="item"><span>'+esc(h.name)+' · '+v7HabitStatus(h,d)+'</span><button data-habitquick="'+h.id+'">✓ Fet</button></div>').join('')+'<button onclick="v7Go(\'Vida\')">Veure hàbits</button>';if(k==='goals')return '<p>Gimnàs 2027: '+v7GoalValue({mode:'gym',year:2027})+' / 200</p><button onclick="v7Go(\'Objectius\')">Veure objectius</button>';let week=new Date();week.setDate(week.getDate()-6);let start=week.toLocaleDateString('en-CA');return '<div class="stats"><div class="stat"><small>Gimnàs (7 dies)</small><strong>'+db.workouts.filter(x=>x.date>=start).length+'</strong></div><div class="stat"><small>Bici (7 dies)</small><strong>'+fmt(db.bike.filter(x=>x.date>=start).reduce((a,x)=>a+n(x.km),0),1)+' km</strong></div><div class="stat"><small>Running (7 dies)</small><strong>'+fmt(db.running.filter(x=>x.date>=start).reduce((a,x)=>a+n(x.km),0),1)+' km</strong></div></div><button onclick="v7Go(\'Esport\')">Veure Esport</button>';}
-function v7Life(){if(lifeView==='menu'){el().innerHTML=menu('Vida',[['calendar','📅','Planificació','Calendari i activitats'],['tasks','☑️','Tasques','Pendents i prioritats'],['habits','🔁','Hàbits','Seguiment diari']]);document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{lifeView=b.dataset.view;v7Life();});return;}if(lifeView==='calendar')v7Calendar();else if(lifeView==='tasks')v7TaskPage();else v7HabitsPage();}
-function v7LifeBack(){return '<button id="v7back">← Vida</button>';}
-function v7BindBack(){document.getElementById('v7back').onclick=()=>{lifeView='menu';v7Life();};}
-function v7Calendar(){let first=new Date(lifeMonth+'-01T12:00:00'),days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate(),offset=(first.getDay()+6)%7;let cells=Array.from({length:offset},()=>'<div></div>').concat(Array.from({length:days},(_,i)=>{let d=lifeMonth+'-'+String(i+1).padStart(2,'0'),count=v7Occurrences(d).length+v7.tasks.filter(t=>t.date===d).length;return '<button class="v7day '+(lifeDay===d?'selected':'')+'" data-day="'+d+'">'+(i+1)+(count?'<small>• '+count+'</small>':'')+'</button>';}));let selected=v7Occurrences(lifeDay);el().innerHTML=v7LifeBack()+'<div class="card"><h2>📅 Planificació</h2><div class="actions v7-month-nav"><button id="prevmonth">←</button><strong>'+esc(lifeMonth)+'</strong><button id="nextmonth">→</button></div><div class="calendar">'+['Dl','Dt','Dc','Dj','Dv','Ds','Dg'].map(x=>'<div class="calweekday">'+x+'</div>').join('')+cells.join('')+'</div></div><div class="card"><h3>'+esc(lifeDay)+'</h3>'+selected.map(p=>'<div class="item"><div><strong>'+esc(p.name)+'</strong><small>'+esc(p.time||'')+' · '+esc(p.category||'Personal')+'</small></div><div>'+(p.routineId?'<button data-start="'+p.routineId+'">▶ Rutina</button>':'')+'<button data-plandel="'+p.id+'" class="danger">×</button></div></div>').join('')+'<p class="sub">Tasques: '+v7.tasks.filter(t=>t.date===lifeDay).length+'</p></div><div class="card"><h3>Afegir pla</h3><form id="planform"><div class="grid">'+field('Nom','pname','text','','required')+field('Data inicial','pdate','date',lifeDay,'required')+field('Hora','ptime','time','16:30')+select('Categoria','pcategory',['Personal','Esport','Feina','Oci','Altres'],'Personal')+select('Rutina vinculada','proutine',['Cap',...db.routines.map(x=>x.name)],'Cap')+field('Lloc','pplace','text','')+field('Notes','pnotes','text','')+field('Repetir fins al (opcional)','puntil','date','')+'</div><label class="check"><input id="prepeat" type="checkbox"> Repetir setmanalment</label><div class="v7week">'+['Dl','Dt','Dc','Dj','Dv','Ds','Dg'].map((x,i)=>'<label><input type="checkbox" name="pdays" value="'+i+'">'+x+'</label>').join('')+'</div><label class="check"><input id="premind" type="checkbox"> Recordatori opcional (configuració de prova)</label><button class="primary">Desar pla</button></form></div>';v7BindBack();document.getElementById('prevmonth').onclick=()=>{let d=new Date(lifeMonth+'-01T12:00:00');d.setMonth(d.getMonth()-1);lifeMonth=d.toLocaleDateString('en-CA').slice(0,7);v7Calendar();};document.getElementById('nextmonth').onclick=()=>{let d=new Date(lifeMonth+'-01T12:00:00');d.setMonth(d.getMonth()+1);lifeMonth=d.toLocaleDateString('en-CA').slice(0,7);v7Calendar();};document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{lifeDay=b.dataset.day;v7Calendar();});document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{sport='Gimnàs';startWorkout(b.dataset.start);page='Esport';render();});document.querySelectorAll('[data-plandel]').forEach(b=>b.onclick=()=>{if(confirm('Eliminar aquest pla repetitiu o individual?')){v7.plans=v7.plans.filter(x=>x.id!==b.dataset.plandel);v7Save();v7Calendar();}});document.getElementById('planform').onsubmit=e=>{e.preventDefault();let name=val('proutine'),r=db.routines.find(x=>x.name===name),repeat=document.getElementById('prepeat').checked,days=[...document.querySelectorAll('[name=pdays]:checked')].map(x=>n(x.value));if(repeat&&!days.length){alert('Selecciona almenys un dia de la setmana.');return;}v7.plans.push({id:id(),name:val('pname'),date:val('pdate'),time:val('ptime'),category:val('pcategory'),routineId:r?.id||null,place:val('pplace'),notes:val('pnotes'),repeat,days,until:val('puntil'),remind:document.getElementById('premind').checked});v7Save();lifeDay=val('pdate');lifeMonth=lifeDay.slice(0,7);v7Calendar();};}
-function v7TaskPage(){let cat=window.v7Cat||'Totes',state=window.v7State||'Tots',priority=window.v7Priority||'Totes';let filtered=v7.tasks.filter(t=>(cat==='Totes'||t.category===cat)&&(priority==='Totes'||(t.priority||'Cap')===priority)&&(state==='Tots'||(state==='Completades'?t.done:state==='Endarrerides'?!t.done&&t.date&&t.date<today():!t.done)));filtered.sort((a,b)=>(a.done-b.done)||String(a.date||'9999').localeCompare(b.date||'9999'));el().innerHTML=v7LifeBack()+'<div class="card"><h2>☑️ Tasques</h2><div class="grid">'+select('Categoria','filtercat',['Totes','Personal','Feina','Esport','Oci','Altres'],cat)+select('Estat','filterstate',['Tots','Pendents','Endarrerides','Completades'],state)+select('Prioritat','filterpriority',['Totes','Alta','Mitjana','Baixa','Cap'],priority)+'</div>'+filtered.map(t=>'<div class="item"><label class="check"><input type="checkbox" data-taskdone="'+t.id+'" '+(t.done?'checked':'')+'><span>'+esc(t.name)+'<small>'+esc(t.category)+' · '+esc(t.date||'Sense data')+' · '+esc(t.priority||'Sense prioritat')+(t.date<today()&&!t.done?' · ⚠ Endarrerida':'')+'</small></span></label><button data-taskdel="'+t.id+'" class="danger">×</button></div>').join('')+'</div><div class="card"><h3>Nova tasca</h3><form id="taskform"><div class="grid">'+field('Nom','tname','text','','required')+field('Data límit (opcional)','tdate','date','')+select('Categoria','tcat',['Personal','Feina','Esport','Oci','Altres'],'Personal')+select('Prioritat','tpriority',['Cap','Alta','Mitjana','Baixa'],'Cap')+field('Notes','tnotes','text','')+'</div><label class="check"><input id="tremind" type="checkbox"> Recordatori opcional</label><button class="primary">Afegir tasca</button></form></div>';v7BindBack();for(let [a,b] of [['filtercat','v7Cat'],['filterstate','v7State'],['filterpriority','v7Priority']])document.getElementById(a).onchange=e=>{window[b]=e.target.value;v7TaskPage();};document.querySelectorAll('[data-taskdone]').forEach(b=>b.onchange=()=>{let t=v7.tasks.find(x=>x.id===b.dataset.taskdone);t.done=b.checked;t.completedAt=t.done?today():null;v7Save();v7TaskPage();});document.querySelectorAll('[data-taskdel]').forEach(b=>b.onclick=()=>{if(confirm('Eliminar tasca?')){v7.tasks=v7.tasks.filter(t=>t.id!==b.dataset.taskdel);v7Save();v7TaskPage();}});document.getElementById('taskform').onsubmit=e=>{e.preventDefault();v7.tasks.push({id:id(),name:val('tname'),date:val('tdate'),category:val('tcat'),priority:val('tpriority'),notes:val('tnotes'),remind:document.getElementById('tremind').checked,done:false});v7Save();v7TaskPage();};}
-function v7HabitsPage(){let d=lifeDay;el().innerHTML=v7LifeBack()+'<div class="card"><h2>🔁 Hàbits</h2>'+field('Dia','habitdate','date',d)+v7.habits.filter(h=>v7HabitScheduled(h,d)).map(h=>{let log=v7HabitLog(h,d);return '<div class="exercise"><strong>'+esc(h.name)+'</strong><p>'+esc(h.type==='quantity'?h.target+' '+h.unit:'Sí / No')+' · '+esc(log?.status||'Pendent')+'</p>'+(h.type==='quantity'?'<input type="number" step="any" min="0" id="hv-'+h.id+'" value="'+esc(log?.value||'')+'" placeholder="Quantitat feta">':'')+'<div class="actions"><button data-hdone="'+h.id+'">✓ Fet</button><button data-hrest="'+h.id+'">Descans justificat</button><button data-hclear="'+h.id+'">Desfer</button><button data-hdel="'+h.id+'" class="danger">Eliminar</button></div></div>';}).join('')+'</div><div class="card"><h3>Nou hàbit</h3><form id="habitform"><div class="grid">'+field('Nom','hname','text','','required')+select('Tipus','htype',['Sí / No','Quantitat'],'Sí / No')+field('Objectiu quantitatiu','htarget','number','1','min="0" step="any"')+field('Unitat (min, pàgines...)','hunit','text','')+select('Freqüència','hfrequency',['Cada dia','Dies seleccionats'],'Cada dia')+'</div><div class="v7week">'+['Dl','Dt','Dc','Dj','Dv','Ds','Dg'].map((x,i)=>'<label><input type="checkbox" name="hdays" value="'+i+'">'+x+'</label>').join('')+'</div><label class="check"><input id="hremind" type="checkbox"> Recordatori opcional</label><button class="primary">Afegir hàbit</button></form></div>';v7BindBack();document.getElementById('habitdate').onchange=e=>{lifeDay=e.target.value;v7HabitsPage();};for(let [attr,status] of [['hdone','fet'],['hrest','justificat'],['hclear','pendent']])document.querySelectorAll('[data-'+attr+']').forEach(b=>b.onclick=()=>{let h=v7.habits.find(x=>x.id===b.dataset[attr]);v7SetHabit(h,d,status,document.getElementById('hv-'+h.id)?.value||h.target||1);v7HabitsPage();});document.querySelectorAll('[data-hdel]').forEach(b=>b.onclick=()=>{if(confirm('Eliminar hàbit i historial?')){v7.habits=v7.habits.filter(x=>x.id!==b.dataset.hdel);v7.habitLog=v7.habitLog.filter(x=>x.habitId!==b.dataset.hdel);v7Save();v7HabitsPage();}});document.getElementById('habitform').onsubmit=e=>{e.preventDefault();let days=[...document.querySelectorAll('[name=hdays]:checked')].map(x=>n(x.value)),freq=val('hfrequency');if(freq==='Dies seleccionats'&&!days.length){alert('Selecciona els dies.');return;}v7.habits.push({id:id(),name:val('hname'),type:val('htype')==='Quantitat'?'quantity':'binary',target:n(val('htarget'))||1,unit:val('hunit'),frequency:freq==='Cada dia'?'daily':'days',days,start:today(),remind:document.getElementById('hremind').checked});v7Save();v7HabitsPage();};}
 function v7GymExtra(root,view,backBtn){if(view==='pes'){let a=[...v7.weights].sort((x,y)=>y.date.localeCompare(x.date));root.innerHTML=backBtn+'<div class="card"><h2>⚖️ Evolució del pes</h2><form id="weightform"><div class="grid">'+field('Data','wdate','date',today(),'required')+field('Pes (kg)','wkg','number','','min="1" step="0.1" required')+'</div><button class="primary">Desar pes</button></form>'+a.map(w=>'<div class="item">'+esc(w.date)+' · '+fmt(w.kg,1)+' kg <button data-wdel="'+w.id+'" class="danger">×</button></div>').join('')+'</div>';document.getElementById('weightform').onsubmit=e=>{e.preventDefault();v7.weights.push({id:id(),date:val('wdate'),kg:n(val('wkg'))});v7Save();gym();};document.querySelectorAll('[data-wdel]').forEach(b=>b.onclick=()=>{v7.weights=v7.weights.filter(w=>w.id!==b.dataset.wdel);v7Save();gym();});}else{let m=new Map();for(let w of db.workouts)for(let e of w.exercises||[])for(let t of e.sets||[])if(t.done){let x=m.get(e.name)||{max:0,reps:{}};x.max=Math.max(x.max,n(t.kg));x.reps[String(t.kg)]=Math.max(x.reps[String(t.kg)]||0,n(t.reps));m.set(e.name,x);}root.innerHTML=backBtn+'<div class="card"><h2>🏆 Rècords històrics</h2>'+([...m].map(([name,x])=>'<div class="exercise"><strong>'+esc(name)+'</strong><p>Pes màxim: '+fmt(x.max,1)+' kg</p><small>Repeticions per pes: '+Object.entries(x.reps).map(([kg,r])=>esc(kg)+' kg × '+r).join(' · ')+'</small></div>').join('')||'<p>Encara no hi ha sèries completades.</p>')+'</div>';}root.querySelector('.backbtn').onclick=()=>{gymView='menu';gym();};}
 function v7FinanceLinks(){
  const root=el();if(!root)return;
@@ -1224,6 +1545,7 @@ function normalizeHomePreferences(){
  const s=v7.settings;if(!Array.isArray(s.homeOrder))s.homeOrder=[];if(!Array.isArray(s.homeOpen))s.homeOpen=[];
  if(!s.homeModernized){s.homeOrder=['sport','economic',...s.homeOrder.filter(k=>k!=='sport'&&k!=='economic')];s.homeOpen=[...new Set(['sport','economic',...s.homeOpen])];s.homeModernized=true;}
  s.homeOrder=[...new Set([...s.homeOrder.filter(k=>homeItems[k]),...homeDefaultOrder])];
+ if(!s.lifeModernized){s.homeOpen=[...new Set([...s.homeOpen,'plans'])];s.lifeModernized=true;}
 }
 function homeSportData(period){
  const d=today(),date=new Date(d+'T12:00:00');if(period==='Setmana')date.setDate(date.getDate()-((date.getDay()+6)%7));else if(period==='Mes')date.setDate(1);else date.setMonth(0,1);
@@ -1252,16 +1574,14 @@ function v7Home(){
  root.querySelectorAll('[data-home-sport]').forEach(b=>b.onclick=()=>{homeSportPeriod=b.dataset.homeSport;v7Home();});root.querySelectorAll('[data-home-money]').forEach(b=>b.onclick=()=>{homeMoneyPeriod=b.dataset.homeMoney;v7Home();});root.querySelector('#homeHideMoney')?.addEventListener('click',()=>{s.homeHideMoney=!s.homeHideMoney;v7Save();v7Home();});
  root.querySelectorAll('[data-home-page]').forEach(b=>b.onclick=()=>{page=b.dataset.homePage;financeView='menu';gymView='menu';render();});
  root.querySelector('#homeResume')?.addEventListener('click',()=>{page='Esport';sport='Gimnàs';gymView='entreno';render();});
- root.querySelectorAll('[data-taskquick]').forEach(b=>b.onclick=()=>{let t=v7.tasks.find(x=>x.id===b.dataset.taskquick);if(t){t.done=true;t.completedAt=today();v7Save();v7Home();}});
- root.querySelectorAll('[data-habitquick]').forEach(b=>b.onclick=()=>{let h=v7.habits.find(x=>x.id===b.dataset.habitquick);if(h)v7SetHabit(h,today(),'fet',h.target||1);});
- root.querySelectorAll('[data-routinequick]').forEach(b=>b.onclick=()=>{let p=v7.plans.find(x=>x.id===b.dataset.routinequick);if(p?.routineId){sport='Gimnàs';startWorkout(p.routineId);page='Esport';render();}});
+ bindLifeRows(root,v7Home);
 }
 
 function v7Privacy(){el().innerHTML='<div class="card"><h2>🔒 MY LIFE V7 · Entorn de proves</h2><p>Aquesta branca no inicia sessió a Supabase i no escriu cap dada al projecte real. Els registres d’aquesta prova només es desen al navegador d’aquest dispositiu.</p><button id="v7export">Exportar dades de proves</button></div>';document.getElementById('v7export').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({v7,db},null,2)],{type:'application/json'}));a.href=url;a.download='my-life-v7-proves.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};}
 
 
 /* PWA: show the deployed build to help diagnose cached home-screen icons. */
-const MYLIFE_BUILD='2026-12-27-v7-gym-catalog';
+const MYLIFE_BUILD='2026-12-27-v7-life-hub';
 async function mylifeCheckUpdate(){
   if(document.visibilityState!=='visible'||activeWorkout||!authenticated||!ready)return;
   try{
